@@ -83,8 +83,6 @@
                     EMERGING <span class="text-chartreuse">VIRTUAL SPORT 2026</span>
                 </h1>                    
             </div>
-
-            
         </div>
     </header>
 
@@ -162,6 +160,84 @@
             </div>
         </section>
 
+        <!-- PARTICIPANT SECTION -->
+        <section class="space-y-4">
+            <div>
+                <h3 class="text-lg font-extrabold text-white flex items-center gap-2 uppercase tracking-wide">
+                    <i class="fa-solid fa-user-group text-chartreuse text-sm"></i> Participant
+                </h3>
+                <p class="text-xs text-gray-400">Registered members participating across all discipline clubs</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Walking Club Box Card -->
+                <div class="bg-navy-card border border-navy-border p-5 rounded-xl space-y-4 shadow-md">
+                    <div class="flex items-center justify-between border-b border-navy-border pb-3">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-lg bg-smartblue-light border border-smartblue-border flex items-center justify-center text-smartblue">
+                                <i class="fa-solid fa-person-walking text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Walking Club</h4>
+                                <p class="text-[11px] text-gray-400">Club ID: 2426652</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span id="walking-count" class="text-xl font-black text-chartreuse">--</span>
+                            <p class="text-[10px] text-gray-400 font-medium">MEMBERS</p>
+                        </div>
+                    </div>
+                    <div id="walking-members-list" class="space-y-1.5 max-h-48 overflow-y-auto pr-1 text-xs text-gray-300">
+                        <p class="text-gray-500 italic">Loading members...</p>
+                    </div>
+                </div>
+
+                <!-- Running Club Box Card -->
+                <div class="bg-navy-card border border-navy-border p-5 rounded-xl space-y-4 shadow-md">
+                    <div class="flex items-center justify-between border-b border-navy-border pb-3">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-lg bg-smartblue-light border border-smartblue-border flex items-center justify-center text-smartblue">
+                                <i class="fa-solid fa-person-running text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Running Club</h4>
+                                <p class="text-[11px] text-gray-400">Club ID: 2286430</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span id="running-count" class="text-xl font-black text-chartreuse">--</span>
+                            <p class="text-[10px] text-gray-400 font-medium">MEMBERS</p>
+                        </div>
+                    </div>
+                    <div id="running-members-list" class="space-y-1.5 max-h-48 overflow-y-auto pr-1 text-xs text-gray-300">
+                        <p class="text-gray-500 italic">Loading members...</p>
+                    </div>
+                </div>
+
+                <!-- Cycling Club Box Card -->
+                <div class="bg-navy-card border border-navy-border p-5 rounded-xl space-y-4 shadow-md">
+                    <div class="flex items-center justify-between border-b border-navy-border pb-3">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-lg bg-smartblue-light border border-smartblue-border flex items-center justify-center text-smartblue">
+                                <i class="fa-solid fa-person-biking text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Cycling Club</h4>
+                                <p class="text-[11px] text-gray-400">Club ID: 2423145</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span id="cycling-count" class="text-xl font-black text-chartreuse">--</span>
+                            <p class="text-[10px] text-gray-400 font-medium">MEMBERS</p>
+                        </div>
+                    </div>
+                    <div id="cycling-members-list" class="space-y-1.5 max-h-48 overflow-y-auto pr-1 text-xs text-gray-300">
+                        <p class="text-gray-500 italic">Loading members...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- OFFICIAL STRAVA CLUBS HYPERLINKS SECTION -->
         <section class="space-y-4">
             <div>
@@ -233,7 +309,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <!-- Virtual Walking Leaderboard Card -->
-                <a href="vwalk.html" target="_blank" rel="noopener noreferrer" class="action-card bg-navy-card border border-navy-border hover:border-smartblue p-5 rounded-xl block group transition-all">
+                <a href="https://shuttercraftid.github.io/leaderboard-vwalk/" target="_blank" rel="noopener noreferrer" class="action-card bg-navy-card border border-navy-border hover:border-smartblue p-5 rounded-xl block group transition-all">
                     <div class="space-y-3">
                         <div class="flex items-center justify-between">
                             <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-chartreuse/10 border border-chartreuse/30 text-chartreuse">WALK CATEGORY</span>
@@ -247,7 +323,7 @@
                 </a>
 
                 <!-- Virtual Running Leaderboard Card -->
-                <a href="vrun.html" target="_blank" rel="noopener noreferrer" class="action-card bg-navy-card border border-navy-border hover:border-smartblue p-5 rounded-xl block group transition-all">
+                <a href="https://shuttercraftid.github.io/leaderboard-vrun/" target="_blank" rel="noopener noreferrer" class="action-card bg-navy-card border border-navy-border hover:border-smartblue p-5 rounded-xl block group transition-all">
                     <div class="space-y-3">
                         <div class="flex items-center justify-between">
                             <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-chartreuse/10 border border-chartreuse/30 text-chartreuse">RUN CATEGORY</span>
@@ -261,7 +337,7 @@
                 </a>
 
                 <!-- Virtual Cycling Leaderboard Card -->
-                <a href="vride.html" target="_blank" rel="noopener noreferrer" class="action-card bg-navy-card border border-navy-border hover:border-smartblue p-5 rounded-xl block group transition-all">
+                <a href="https://shuttercraftid.github.io/leaderboard-vride/" target="_blank" rel="noopener noreferrer" class="action-card bg-navy-card border border-navy-border hover:border-smartblue p-5 rounded-xl block group transition-all">
                     <div class="space-y-3">
                         <div class="flex items-center justify-between">
                             <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-chartreuse/10 border border-chartreuse/30 text-chartreuse">RIDE CATEGORY</span>
@@ -291,5 +367,47 @@
         </div>
     </footer>
 
+    <!-- DYNAMIC PARTICIPANT FETCH SCRIPT -->
+    <script>
+        // Replace with your published Apps Script Web App URL
+        const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxSfR7RBpEeSNo5INUpnp6maFBSpcM-Kfqqc_tNcW9oix8gh72vRGembAepx3Ls3Oq5ew/exec';
+
+        async function fetchParticipants() {
+            try {
+                const response = await fetch(WEB_APP_URL);
+                const data = await response.json();
+
+                if (data.status === 'success' && data.clubs) {
+                    renderClubMembers('walking-count', 'walking-members-list', data.clubs.walking);
+                    renderClubMembers('running-count', 'running-members-list', data.clubs.running);
+                    renderClubMembers('cycling-count', 'cycling-members-list', data.clubs.cycling);
+                }
+            } catch (err) {
+                console.error('Error fetching participant data:', err);
+            }
+        }
+
+        function renderClubMembers(countElId, listElId, clubData) {
+            const countEl = document.getElementById(countElId);
+            const listEl = document.getElementById(listElId);
+
+            if (countEl) countEl.innerText = clubData.quantity || 0;
+            if (listEl) {
+                if (!clubData.members || clubData.members.length === 0) {
+                    listEl.innerHTML = '<p class="text-gray-500 italic">No members found.</p>';
+                    return;
+                }
+
+                listEl.innerHTML = clubData.members.map((m, idx) => `
+                    <div class="flex items-center justify-between py-1 border-b border-navy-border/40 last:border-0">
+                        <span class="font-medium text-gray-200">${idx + 1}. ${m.athlete_name}</span>
+                        <span class="text-[10px] text-gray-500 font-mono">ID: ${m.strava_id}</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', fetchParticipants);
+    </script>
 </body>
 </html>
