@@ -206,7 +206,7 @@
                     <table class="w-full text-left border-collapse">
                         <thead>
                             <tr class="bg-navy/50 text-gray-400 text-[11px] font-semibold uppercase tracking-wider border-b border-navy-border">
-                                <th class="py-3 px-4 w-12 text-center">Rank</th>
+                                <th class="py-3 px-2 w-1 whitespace-nowrap text-center">Rank</th>
                                 <th class="py-3 px-4">Rider</th>
                                 <th class="py-3 px-4">Distance Progress</th>
                             </tr>
@@ -222,7 +222,7 @@
                     <table class="w-full text-left border-collapse">
                         <thead>
                             <tr class="bg-navy/50 text-gray-400 text-[11px] font-semibold uppercase tracking-wider border-b border-navy-border">
-                                <th class="py-3 px-4 w-12 text-center">Rank</th>
+                                <th class="py-3 px-2 w-1 whitespace-nowrap text-center">Rank</th>
                                 <th class="py-3 px-4">Rider</th>
                                 <th class="py-3 px-4">Distance Progress</th>
                             </tr>
@@ -238,7 +238,7 @@
                     <table class="w-full text-left border-collapse">
                         <thead>
                             <tr class="bg-navy/50 text-gray-400 text-[11px] font-semibold uppercase tracking-wider border-b border-navy-border">
-                                <th class="py-3 px-4 w-12 text-center">Rank</th>
+                                <th class="py-3 px-2 w-1 whitespace-nowrap text-center">Rank</th>
                                 <th class="py-3 px-4">Rider</th>
                                 <th class="py-3 px-4">FINISH TIME</th>
                             </tr>
@@ -841,7 +841,7 @@
 
                 return `
                     <tr class="hover:bg-navy/40 transition-colors">
-                        <td class="py-3 px-4 font-bold ${rank <= 3 ? 'text-chartreuse' : 'text-gray-300'} text-center">
+                        <td class="py-3 px-2 w-1 whitespace-nowrap font-bold ${rank <= 3 ? 'text-chartreuse' : 'text-gray-300'} text-center">
                             ${rank <= 3 ? `#${rank}` : rank}
                         </td>
                         <td class="py-3 px-4">
@@ -921,7 +921,7 @@
 
                 return `
                     <tr class="hover:bg-navy/40 transition-colors">
-                        <td class="py-3 px-4 font-bold text-gray-300 text-center">${rank}</td>
+                        <td class="py-3 px-2 w-1 whitespace-nowrap font-bold text-gray-300 text-center">${rank}</td>
                         <td class="py-3 px-4">
                             <div class="flex flex-col space-y-0.5">
                                 <div>${athleteNameHtml}</div>
@@ -974,7 +974,7 @@
 
                 return `
                     <tr class="hover:bg-navy/40 transition-colors">
-                        <td class="py-3 px-4 font-bold text-gray-300 text-center">${rank}</td>
+                        <td class="py-3 px-2 w-1 whitespace-nowrap font-bold text-gray-300 text-center">${rank}</td>
                         <td class="py-3 px-4">
                             <div class="flex flex-col space-y-0.5">
                                 <div>${athleteNameHtml}</div>
