@@ -29,6 +29,10 @@
                             hover: '#047857',
                             light: '#ECFDF5',
                             border: '#A7F3D0'
+                        },
+                        chartreuse: {
+                            DEFAULT: '#CCFF00',
+                            hover: '#B5E600'
                         }
                     },
                     fontFamily: {
@@ -100,22 +104,22 @@
 <body class="min-h-screen flex flex-col justify-between selection:bg-blue-100 selection:text-smartblue">
 
     <!-- TOP HEADER / NAV BAR -->
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-15 flex items-center justify-between">
+    <header class="bg-smartblue border-b border-blue-700 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <div class="flex items-center space-x-2.5">
-                <i class="fa-solid fa-person-biking text-smartblue text-base sm:text-lg"></i>
-                <h1 class="font-extrabold text-base sm:text-lg tracking-tight text-navy flex items-center gap-1.5">
-                    EMERGING <span class="text-smartblue">VIRTUAL RIDE</span>
+                <i class="fa-solid fa-person-biking text-chartreuse text-base sm:text-lg"></i>
+                <h1 class="font-extrabold text-base sm:text-lg tracking-tight text-white flex items-center gap-1.5">
+                    EMERGING <span class="text-chartreuse">VIRTUAL RIDE</span>
                 </h1>                    
             </div>
 
             <!-- Header Right Controls: Live Badge & Sync Button -->
             <div class="flex items-center space-x-3">
-                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-fresh text-[11px] font-semibold tracking-wide">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse-glow"></span>
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-700/60 border border-blue-400/40 text-emerald-300 text-[11px] font-semibold tracking-wide">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse-glow"></span>
                     LIVE
                 </div>
-                <button onclick="fetchLiveBackendData(true)" title="Refresh Sync Data" class="text-slate-500 hover:text-smartblue active:text-navy text-xs font-semibold p-1.5 transition-colors flex items-center justify-center rounded-lg hover:bg-slate-100">
+                <button onclick="fetchLiveBackendData(true)" title="Refresh Sync Data" class="text-white/80 hover:text-chartreuse active:text-white text-xs font-semibold p-1.5 transition-colors flex items-center justify-center rounded-lg hover:bg-blue-700/60">
                     <i class="fa-solid fa-rotate text-xs"></i>
                 </button>
             </div>
