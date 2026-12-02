@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,27 +8,31 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
-            darkMode: 'class',
             theme: {
                 extend: {
                     colors: {
                         navy: {
                             DEFAULT: '#0B132B',
-                            light: '#1C2541',
-                            card: '#131C35',
-                            border: '#1E294B'
+                            dark: '#070C1E',
+                            light: '#1E293B',
+                            muted: '#334155'
                         },
                         smartblue: {
-                            DEFAULT: '#3A86FF',
-                            hover: '#2563EB',
-                            light: 'rgba(58, 134, 255, 0.12)',
-                            border: 'rgba(58, 134, 255, 0.3)'
+                            DEFAULT: '#2563EB',
+                            hover: '#1D4ED8',
+                            active: '#1E40AF',
+                            light: '#EFF6FF',
+                            border: '#BFDBFE'
+                        },
+                        fresh: {
+                            DEFAULT: '#059669',
+                            hover: '#047857',
+                            light: '#ECFDF5',
+                            border: '#A7F3D0'
                         },
                         chartreuse: {
-                            DEFAULT: '#D7FE03',
-                            hover: '#C2E502',
-                            light: 'rgba(215, 254, 3, 0.12)',
-                            border: 'rgba(215, 254, 3, 0.3)'
+                            DEFAULT: '#CCFF00',
+                            hover: '#B5E600'
                         }
                     },
                     fontFamily: {
@@ -47,29 +51,47 @@
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #0B132B;
-            color: #E2E8F0;
+            background-color: #F8FAFC;
+            color: #0F172A;
         }
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #0B132B;
+            background: #F1F5F9;
         }
         ::-webkit-scrollbar-thumb {
-            background: #1C2541;
+            background: #CBD5E1;
             border-radius: 4px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #3A86FF;
+            background: #2563EB;
         }
+        
+        /* Podium Card & Hover Dynamic Effects */
         .podium-card {
-            transition: all 0.25s ease-in-out;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .podium-card:hover {
             transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
         }
+
+        /* Hover & Click Link Interactive Utility */
+        .interactive-link {
+            color: #1E293B;
+            transition: color 0.15s ease, text-decoration-color 0.15s ease;
+        }
+        .interactive-link:hover {
+            color: #2563EB;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        .interactive-link:active {
+            color: #0B132B;
+        }
+
         @keyframes pulse-glow {
             0%, 100% { opacity: 1; transform: scale(1); }
             50% { opacity: 0.4; transform: scale(1.15); }
@@ -79,25 +101,25 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between selection:bg-chartreuse selection:text-navy">
+<body class="min-h-screen flex flex-col justify-between selection:bg-blue-100 selection:text-smartblue">
 
-    <!-- TOP NAV BAR -->
-    <header class="bg-navy-card border-b border-navy-border sticky top-0 z-30 shadow-sm">
+    <!-- TOP HEADER / NAV BAR -->
+    <header class="bg-smartblue border-b border-blue-700 sticky top-0 z-30 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <div class="flex items-center space-x-2.5">
-                <i class="fa-solid fa-person-biking text-smartblue text-base sm:text-lg"></i>
+                <i class="fa-solid fa-person-biking text-chartreuse text-base sm:text-lg"></i>
                 <h1 class="font-extrabold text-base sm:text-lg tracking-tight text-white flex items-center gap-1.5">
                     EMERGING <span class="text-chartreuse">VIRTUAL RIDE</span>
                 </h1>                    
             </div>
 
-            <!-- Header Right Controls: Live Status & Icon-Only Refresh Button -->
+            <!-- Header Right Controls: Live Badge & Sync Button -->
             <div class="flex items-center space-x-3">
-                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[11px] font-semibold tracking-wide">
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-700/60 border border-blue-400/40 text-emerald-300 text-[11px] font-semibold tracking-wide">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse-glow"></span>
                     LIVE
                 </div>
-                <button onclick="fetchLiveBackendData(true)" title="Refresh Sync" class="text-gray-400 hover:text-chartreuse text-xs font-semibold p-1.5 transition-colors flex items-center justify-center">
+                <button onclick="fetchLiveBackendData(true)" title="Refresh Sync Data" class="text-white/80 hover:text-chartreuse active:text-white text-xs font-semibold p-1.5 transition-colors flex items-center justify-center rounded-lg hover:bg-blue-700/60">
                     <i class="fa-solid fa-rotate text-xs"></i>
                 </button>
             </div>
@@ -105,164 +127,164 @@
     </header>
 
     <!-- MAIN CONTENT CONTAINER -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-grow w-full space-y-6">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex-grow w-full space-y-5">
 
         <!-- EVENT OVERVIEW SECTION -->
-        <section class="space-y-3">
+        <section class="space-y-2.5">
             <div class="flex items-center justify-between">
                 <div>
-                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
-                        <i class="fa-solid fa-chart-pie text-chartreuse text-sm"></i> EVENT OVERVIEW
-                    </h3>
-                    <p class="text-xs text-gray-400">Cumulative metrics and overall event status</p>
+                    <h2 class="text-base font-bold text-navy flex items-center gap-2 tracking-tight">
+                        <i class="fa-solid fa-chart-pie text-smartblue text-xs"></i> EVENT OVERVIEW
+                    </h2>
+                    <p class="text-[11px] text-slate-500">Cumulative performance metrics and live targets</p>
                 </div>
             </div>
 
             <!-- EVENT OVERVIEW STATS CARDS -->
             <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 w-full">
-                <div class="bg-navy-card p-4 rounded-xl border border-navy-border text-center">
-                    <span class="text-[11px] uppercase tracking-wider text-gray-400 font-medium">Target</span>
-                    <div id="statTargetGoal" class="text-xl font-bold text-chartreuse mt-0.5">0.00 <span class="text-xs font-normal text-gray-400">km</span></div>
-                    <span class="text-[10px] text-gray-400">Event Target</span>
+                <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs text-center">
+                    <span class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Target Goal</span>
+                    <div id="statTargetGoal" class="text-xl font-extrabold text-smartblue mt-0.5 font-mono">0.00 <span class="text-xs font-normal text-slate-400">km</span></div>
+                    <span class="text-[10px] text-slate-400 font-medium">Event Target</span>
                 </div>
-                <div class="bg-navy-card p-4 rounded-xl border border-navy-border text-center">
-                    <span class="text-[11px] uppercase tracking-wider text-gray-400 font-medium">Participants</span>
-                    <div id="statTotalRiders" class="text-xl font-bold text-white mt-0.5">0</div>
-                    <span class="text-[10px] text-gray-400">Active Cyclists</span>
+                <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs text-center">
+                    <span class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Participants</span>
+                    <div id="statTotalRiders" class="text-xl font-extrabold text-navy mt-0.5 font-mono">0</div>
+                    <span class="text-[10px] text-slate-400 font-medium">Active Cyclists</span>
                 </div>
-                <div class="bg-navy-card p-4 rounded-xl border border-navy-border text-center">
-                    <span class="text-[11px] uppercase tracking-wider text-gray-400 font-medium">Total Distance</span>
-                    <div id="statTotalDistance" class="text-xl font-bold text-white mt-0.5">0.00 <span class="text-xs font-normal text-gray-400">km</span></div>
-                    <span class="text-[10px] text-gray-400">Combined Logs</span>
+                <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs text-center">
+                    <span class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Total Distance</span>
+                    <div id="statTotalDistance" class="text-xl font-extrabold text-navy mt-0.5 font-mono">0.00 <span class="text-xs font-normal text-slate-400">km</span></div>
+                    <span class="text-[10px] text-slate-400 font-medium">Combined Logs</span>
                 </div>
-                <div class="bg-navy-card p-4 rounded-xl border border-navy-border text-center">
-                    <span class="text-[11px] uppercase tracking-wider text-gray-400 font-medium">Finishers</span>
-                    <div id="statFinishersCount" class="text-xl font-bold text-chartreuse mt-0.5">0</div>
-                    <span class="text-[10px] text-gray-400">Hit Target Goal</span>
+                <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs text-center">
+                    <span class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Finishers</span>
+                    <div id="statFinishersCount" class="text-xl font-extrabold text-fresh mt-0.5 font-mono">0</div>
+                    <span class="text-[10px] text-slate-400 font-medium">Target Completed</span>
                 </div>
             </div>
         </section>
 
         <!-- PODIUM FINISHER TRACKER -->
-        <section class="space-y-3">
+        <section class="space-y-2.5">
             <div class="flex items-center justify-between">
                 <div>
-                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
-                        <i class="fa-solid fa-trophy text-chartreuse text-sm"></i> PODIUM FINISHER 
-                    </h3>
-                    <p class="text-xs text-gray-400">Top 3 participants who completed the target goal. (Based on FINISH TIME)</p>
+                    <h2 class="text-base font-bold text-navy flex items-center gap-2 tracking-tight">
+                        <i class="fa-solid fa-trophy text-amber-500 text-xs"></i> PODIUM FINISHERS
+                    </h2>
+                    <p class="text-[11px] text-slate-500">Top 3 athletes based on total distance and finish timestamp</p>
                 </div>
-                <div id="syncStatusTag" class="text-xs text-gray-400 hidden sm:block font-mono">
+                <div id="syncStatusTag" class="text-[11px] text-slate-400 hidden sm:block font-mono">
                     Updated: Just now
                 </div>
             </div>
 
             <!-- 3 Podium Cards Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="podiumContainer">
-                <!-- JavaScript renders 1st, 2nd, 3rd podium cards or "Podium available" state -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5" id="podiumContainer">
+                <!-- JavaScript dynamically populates podium cards -->
             </div>
         </section>
 
         <!-- LEADERBOARD STREAM SECTION HEADER -->
-        <section class="space-y-3">
+        <section class="space-y-2.5">
             <div class="flex items-center justify-between">
                 <div>
-                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
-                        <i class="fa-solid fa-list-ol text-smartblue text-sm"></i> LEADERBOARD STREAM
-                    </h3>
-                    <p class="text-xs text-gray-400">Live participant standings and accumulated metrics</p>
+                    <h2 class="text-base font-bold text-navy flex items-center gap-2 tracking-tight">
+                        <i class="fa-solid fa-list-ol text-smartblue text-xs"></i> LEADERBOARD STREAM
+                    </h2>
+                    <p class="text-[11px] text-slate-500">Live participant standings and accumulated metrics</p>
                 </div>
             </div>
 
-            <!-- MAIN BOX CONTAINER FOR TABS & TABLES -->
-            <div class="bg-navy-card border border-navy-border rounded-xl overflow-hidden space-y-0">
+            <!-- MAIN CONTAINER FOR TABS & COMPACT TABLES -->
+            <div class="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
                 <!-- Navigation Header for Tabs & Search -->
-                <div class="p-4 border-b border-navy-border flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
-                    <div class="flex space-x-4 border-b sm:border-b-0 border-navy-border w-full sm:w-auto pb-2 sm:pb-0">
+                <div class="px-4 py-2.5 border-b border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2.5 bg-slate-50/50">
+                    <div class="flex space-x-4 border-b sm:border-b-0 border-slate-200 w-full sm:w-auto pb-2 sm:pb-0">
                         <!-- Tab 1: Main -->
-                        <button id="tabBtnLeaderboard" onclick="switchTab('leaderboard')" class="text-xs font-bold text-chartreuse border-b-2 border-chartreuse pb-1 transition-colors flex items-center gap-1.5">
-                            <i class="fa-solid fa-flag-checkered text-[11px]"></i> Main
+                        <button id="tabBtnLeaderboard" onclick="switchTab('leaderboard')" class="text-xs font-bold text-smartblue border-b-2 border-smartblue pb-1 transition-colors flex items-center gap-1.5">
+                            <i class="fa-solid fa-flag-checkered text-[11px]"></i> Main 
                         </button>
                         <!-- Tab 2: by Distance -->
-                        <button id="tabBtnLeaderboardDist" onclick="switchTab('distance')" class="text-xs font-medium text-gray-400 hover:text-white pb-1 transition-colors flex items-center gap-1.5">
-                            <i class="fa-solid fa-route text-[11px]"></i> by Distance
+                        <button id="tabBtnLeaderboardDist" onclick="switchTab('distance')" class="text-xs font-semibold text-slate-500 hover:text-smartblue active:text-navy pb-1 transition-colors flex items-center gap-1.5">
+                            <i class="fa-solid fa-route text-[11px]"></i> By Distance
                         </button>
                         <!-- Tab 3: by Finish Time -->
-                        <button id="tabBtnLeaderboardTime" onclick="switchTab('finishtime')" class="text-xs font-medium text-gray-400 hover:text-white pb-1 transition-colors flex items-center gap-1.5">
-                            <i class="fa-regular fa-clock text-[11px]"></i> by Finish Time
+                        <button id="tabBtnLeaderboardTime" onclick="switchTab('finishtime')" class="text-xs font-semibold text-slate-500 hover:text-smartblue active:text-navy pb-1 transition-colors flex items-center gap-1.5">
+                            <i class="fa-regular fa-clock text-[11px]"></i> By Finish Time
                         </button>
                     </div>
 
-                    <div class="flex items-center space-x-3 w-full sm:w-auto">
-                        <div class="relative w-full sm:w-56">
-                            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
-                            <input type="text" id="searchInput" onkeyup="filterLeaderboardData()" placeholder="Search rider..." class="w-full pl-8 pr-3 py-1.5 bg-navy border border-navy-border rounded-lg text-xs text-white focus:outline-none focus:border-smartblue transition-colors">
+                    <div class="flex items-center space-x-2 w-full sm:w-auto">
+                        <div class="relative w-full sm:w-52">
+                            <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-[11px]"></i>
+                            <input type="text" id="searchInput" onkeyup="filterLeaderboardData()" placeholder="Search rider..." class="w-full pl-7 pr-3 py-1 bg-white border border-slate-200 rounded-lg text-xs text-navy placeholder:text-slate-400 focus:outline-none focus:border-smartblue transition-colors">
                         </div>
                     </div>
                 </div>
 
-                <!-- TAB 1: MAIN LEADERBOARD TABLE -->
+                <!-- TAB 1: MAIN LEADERBOARD COMPACT TABLE -->
                 <div id="leaderboardTab" class="block overflow-x-auto">
                     <table class="w-full text-left border-collapse">
                         <thead>
-                            <tr class="bg-navy/50 text-gray-400 text-[11px] font-semibold uppercase tracking-wider border-b border-navy-border">
-                                <th class="py-3 px-4 w-12 text-center">Rank</th>
-                                <th class="py-3 px-4">Rider</th>
-                                <th class="py-3 px-4">Distance Progress</th>
+                            <tr class="bg-slate-50 text-slate-500 text-[10px] font-semibold uppercase tracking-wider border-b border-slate-200">
+                                <th class="py-2 px-3 w-12 text-center">Rank</th>
+                                <th class="py-2 px-3">Rider</th>
+                                <th class="py-2 px-3">Distance Progress</th>
                             </tr>
                         </thead>
-                        <tbody id="leaderboardBody" class="divide-y divide-navy-border text-xs">
-                            <!-- Main Leaderboard Rows rendered via JavaScript -->
+                        <tbody id="leaderboardBody" class="divide-y divide-slate-100 text-xs">
+                            <!-- Main Rows rendered via JavaScript -->
                         </tbody>
                     </table>
                 </div>
 
-                <!-- TAB 2: LEADERBOARD BY DISTANCE TABLE -->
+                <!-- TAB 2: LEADERBOARD BY DISTANCE COMPACT TABLE -->
                 <div id="leaderboardDistTab" class="hidden overflow-x-auto">
                     <table class="w-full text-left border-collapse">
                         <thead>
-                            <tr class="bg-navy/50 text-gray-400 text-[11px] font-semibold uppercase tracking-wider border-b border-navy-border">
-                                <th class="py-3 px-4 w-12 text-center">Rank</th>
-                                <th class="py-3 px-4">Rider</th>
-                                <th class="py-3 px-4">Distance Progress</th>
+                            <tr class="bg-slate-50 text-slate-500 text-[10px] font-semibold uppercase tracking-wider border-b border-slate-200">
+                                <th class="py-2 px-3 w-12 text-center">Rank</th>
+                                <th class="py-2 px-3">Rider</th>
+                                <th class="py-2 px-3">Total Distance</th>
                             </tr>
                         </thead>
-                        <tbody id="leaderboardDistBody" class="divide-y divide-navy-border text-xs">
-                            <!-- Distance Leaderboard Rows rendered via JavaScript -->
+                        <tbody id="leaderboardDistBody" class="divide-y divide-slate-100 text-xs">
+                            <!-- Distance Rows rendered via JavaScript -->
                         </tbody>
                     </table>
                 </div>
 
-                <!-- TAB 3: LEADERBOARD BY FINISH TIME TABLE -->
+                <!-- TAB 3: LEADERBOARD BY FINISH TIME COMPACT TABLE -->
                 <div id="leaderboardTimeTab" class="hidden overflow-x-auto">
                     <table class="w-full text-left border-collapse">
                         <thead>
-                            <tr class="bg-navy/50 text-gray-400 text-[11px] font-semibold uppercase tracking-wider border-b border-navy-border">
-                                <th class="py-3 px-4 w-12 text-center">Rank</th>
-                                <th class="py-3 px-4">Rider</th>
-                                <th class="py-3 px-4">FINISH TIME</th>
+                            <tr class="bg-slate-50 text-slate-500 text-[10px] font-semibold uppercase tracking-wider border-b border-slate-200">
+                                <th class="py-2 px-3 w-12 text-center">Rank</th>
+                                <th class="py-2 px-3">Rider</th>
+                                <th class="py-2 px-3">Finish Time</th>
                             </tr>
                         </thead>
-                        <tbody id="leaderboardTimeBody" class="divide-y divide-navy-border text-xs">
-                            <!-- Finish Time Leaderboard Rows rendered via JavaScript -->
+                        <tbody id="leaderboardTimeBody" class="divide-y divide-slate-100 text-xs">
+                            <!-- Finish Time Rows rendered via JavaScript -->
                         </tbody>
                     </table>
                 </div>
 
-                <!-- LEADERBOARD PAGINATION CONTROLS FOOTER -->
-                <div class="p-3 border-t border-navy-border flex items-center justify-between text-xs text-gray-400">
-                    <div id="leaderboardPaginationInfo">
+                <!-- LEADERBOARD PAGINATION FOOTER -->
+                <div class="px-4 py-2 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500 bg-slate-50/30">
+                    <div id="leaderboardPaginationInfo" class="text-[11px]">
                         Showing 0 to 0 of 0 entries
                     </div>
-                    <div class="flex items-center space-x-3" id="leaderboardPaginationControls">
-                        <button id="btnPrevLeaderboardPage" onclick="changeLeaderboardPage(-1)" disabled class="text-gray-400 hover:text-white disabled:opacity-30 disabled:hover:text-gray-400 font-semibold transition-colors flex items-center gap-1">
-                            <i class="fa-solid fa-chevron-left text-[9px]"></i> Prev
+                    <div class="flex items-center space-x-2" id="leaderboardPaginationControls">
+                        <button id="btnPrevLeaderboardPage" onclick="changeLeaderboardPage(-1)" disabled class="px-2 py-0.5 rounded text-slate-500 hover:text-smartblue active:text-navy disabled:opacity-30 disabled:hover:text-slate-500 font-semibold transition-colors flex items-center gap-1 text-[11px]">
+                            <i class="fa-solid fa-chevron-left text-[8px]"></i> Prev
                         </button>
-                        <div id="leaderboardPageNumbers" class="flex items-center space-x-2 font-mono font-medium">
-                            <!-- Rendered page buttons -->
+                        <div id="leaderboardPageNumbers" class="flex items-center space-x-1.5 font-mono text-xs">
+                            <!-- Page numbers -->
                         </div>
-                        <button id="btnNextLeaderboardPage" onclick="changeLeaderboardPage(1)" disabled class="text-gray-400 hover:text-white disabled:opacity-30 disabled:hover:text-gray-400 font-semibold transition-colors flex items-center gap-1">
-                            Next <i class="fa-solid fa-chevron-right text-[9px]"></i>
+                        <button id="btnNextLeaderboardPage" onclick="changeLeaderboardPage(1)" disabled class="px-2 py-0.5 rounded text-slate-500 hover:text-smartblue active:text-navy disabled:opacity-30 disabled:hover:text-slate-500 font-semibold transition-colors flex items-center gap-1 text-[11px]">
+                            Next <i class="fa-solid fa-chevron-right text-[8px]"></i>
                         </button>
                     </div>
                 </div>
@@ -270,64 +292,64 @@
         </section>
 
         <!-- ACTIVITY STREAM SECTION -->
-        <section class="space-y-3">
+        <section class="space-y-2.5">
             <div class="flex items-center justify-between">
                 <div>
-                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
-                        <i class="fa-solid fa-clock-rotate-left text-smartblue text-sm"></i> ACTIVITY STREAM
-                    </h3>
-                    <p class="text-xs text-gray-400">Real-time log of recent rider sync activities</p>
+                    <h2 class="text-base font-bold text-navy flex items-center gap-2 tracking-tight">
+                        <i class="fa-solid fa-clock-rotate-left text-smartblue text-xs"></i> ACTIVITY STREAM
+                    </h2>
+                    <p class="text-[11px] text-slate-500">Live sync activity feed across active riders</p>
                 </div>
             </div>
 
             <!-- ACTIVITY STREAM BOX CONTAINER WITH SEARCH & PAGINATION -->
-            <div class="bg-navy-card border border-navy-border rounded-xl overflow-hidden space-y-0">
-                <!-- Activity Stream Header Controls: Search Input -->
-                <div class="p-4 border-b border-navy-border flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
-                    <div class="text-xs font-semibold text-gray-300 flex items-center gap-1.5">
-                        <i class="fa-solid fa-list-check text-smartblue"></i> Recent Activity Logs
+            <div class="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
+                <!-- Activity Header Controls -->
+                <div class="px-4 py-2.5 border-b border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2.5 bg-slate-50/50">
+                    <div class="text-xs font-bold text-navy flex items-center gap-1.5">
+                        <i class="fa-solid fa-list-check text-smartblue text-[11px]"></i> Recent Activity Logs
                     </div>
-                    <div class="flex items-center space-x-3 w-full sm:w-auto">
-                        <div class="relative w-full sm:w-56">
-                            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
-                            <input type="text" id="activitySearchInput" onkeyup="filterActivityData()" placeholder="Search activity..." class="w-full pl-8 pr-3 py-1.5 bg-navy border border-navy-border rounded-lg text-xs text-white focus:outline-none focus:border-smartblue transition-colors">
+                    <div class="flex items-center space-x-2 w-full sm:w-auto">
+                        <div class="relative w-full sm:w-52">
+                            <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-[11px]"></i>
+                            <input type="text" id="activitySearchInput" onkeyup="filterActivityData()" placeholder="Search activity..." class="w-full pl-7 pr-3 py-1 bg-white border border-slate-200 rounded-lg text-xs text-navy placeholder:text-slate-400 focus:outline-none focus:border-smartblue transition-colors">
                         </div>
                     </div>
                 </div>
 
-                <!-- ACTIVITY TABLE STREAM CONTAINER -->
+                <!-- COMPACT ACTIVITY STREAM TABLE -->
                 <div id="activityLogTab" class="block overflow-x-auto">
                     <table class="w-full text-left border-collapse">
                         <thead>
-                            <tr class="bg-navy/50 text-gray-400 text-[11px] font-semibold uppercase tracking-wider border-b border-navy-border">
-                                <th class="py-3 px-4">Athlete Name</th>
-                                <th class="py-3 px-4">Distance (km)</th>
-                                <th class="py-3 px-4">Avg Speed (km/h)</th>
-                                <th class="py-3 px-4">Elevation (m)</th>
-                                <th class="py-3 px-4">Moving Time</th>
-                                <th class="py-3 px-4 text-right">Sync Timestamp</th>
+                            <tr class="bg-slate-50 text-slate-500 text-[10px] font-semibold uppercase tracking-wider border-b border-slate-200">
+                                <th class="py-2 px-3">Athlete Name</th>
+                                <th class="py-2 px-3">Distance</th>
+                                <th class="py-2 px-3">Avg Speed</th>
+                                <th class="py-2 px-3">Elevation</th>
+                                <th class="py-2 px-3">Moving Time</th>
+                                <th class="py-2 px-3 text-right">Sync Timestamp</th>
                             </tr>
                         </thead>
-                        <tbody id="activityLogBody" class="divide-y divide-navy-border text-xs">
+                        <tbody id="activityLogBody" class="divide-y divide-slate-100 text-xs">
                             <!-- Activity Feed Rows rendered via JavaScript -->
                         </tbody>
                     </table>
                 </div>
 
                 <!-- PAGINATION CONTROLS FOOTER -->
-                <div class="p-3 border-t border-navy-border flex items-center justify-between text-xs text-gray-400">
-                    <div id="activityPaginationInfo">
+                <div class="px-4 py-2 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500 bg-slate-50/30">
+                    <div id="activityPaginationInfo" class="text-[11px]">
                         Showing 0 to 0 of 0 entries
                     </div>
-                    <div class="flex items-center space-x-3" id="activityPaginationControls">
-                        <button id="btnPrevActivityPage" onclick="changeActivityPage(-1)" disabled class="text-gray-400 hover:text-white disabled:opacity-30 disabled:hover:text-gray-400 font-semibold transition-colors flex items-center gap-1">
-                            <i class="fa-solid fa-chevron-left text-[9px]"></i> Prev
+                    <div class="flex items-center space-x-2" id="activityPaginationControls">
+                        <button id="btnPrevActivityPage" onclick="changeActivityPage(-1)" disabled class="px-2 py-0.5 rounded text-slate-500 hover:text-smartblue active:text-navy disabled:opacity-30 disabled:hover:text-slate-500 font-semibold transition-colors flex items-center gap-1 text-[11px]">
+                            <i class="fa-solid fa-chevron-left text-[8px]"></i> Prev
                         </button>
-                        <div id="activityPageNumbers" class="flex items-center space-x-2 font-mono font-medium">
-                            <!-- Rendered page buttons -->
+                        <div id="activityPageNumbers" class="flex items-center space-x-1.5 font-mono text-xs">
+                            <!-- Page numbers -->
                         </div>
-                        <button id="btnNextActivityPage" onclick="changeActivityPage(1)" disabled class="text-gray-400 hover:text-white disabled:opacity-30 disabled:hover:text-gray-400 font-semibold transition-colors flex items-center gap-1">
-                            Next <i class="fa-solid fa-chevron-right text-[9px]"></i>
+                        <button id="btnNextActivityPage" onclick="changeActivityPage(1)" disabled class="px-2 py-0.5 rounded text-slate-500 hover:text-smartblue active:text-navy disabled:opacity-30 disabled:hover:text-slate-500 font-semibold transition-colors flex items-center gap-1 text-[11px]">
+                            Next <i class="fa-solid fa-chevron-right text-[8px]"></i>
                         </button>
                     </div>
                 </div>
@@ -337,27 +359,27 @@
     </main>
 
     <!-- FOOTER -->
-    <footer class="bg-navy-card border-t border-navy-border py-5 mt-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-400 gap-3">
+    <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
             <div class="flex items-center space-x-2">
-                <i class="fa-brands fa-strava text-smartblue text-sm"></i>
-                <span>Powered by Strava & Google</span>
+                <i class="fa-brands fa-strava text-orange-500 text-sm"></i>
+                <span>Powered by Strava & Google Cloud Platform</span>
             </div>
             <div>
-                © 2026 NTT Emerging Telco
+                © 2026 Emerging Virtual Sport Event. All rights reserved.
             </div>
         </div>
     </footer>
 
     <!-- TOAST NOTIFICATION CONTAINER -->
-    <div id="toast" class="fixed bottom-6 right-6 bg-navy-card border border-smartblue text-white text-xs font-medium px-4 py-2.5 rounded-lg shadow-lg flex items-center space-x-2 translate-y-24 opacity-0 transition-all duration-300 z-50">
-        <i class="fa-solid fa-circle-check text-chartreuse text-sm"></i>
+    <div id="toast" class="fixed bottom-5 right-5 bg-navy text-white text-xs font-medium px-3.5 py-2 rounded-xl shadow-lg flex items-center space-x-2 translate-y-24 opacity-0 transition-all duration-300 z-50 border border-slate-700">
+        <i class="fa-solid fa-circle-check text-emerald-400 text-xs"></i>
         <span id="toastMessage">Data updated successfully</span>
     </div>
 
     <!-- JAVASCRIPT APPLICATION LOGIC -->
     <script>
-        // CONFIGURATION: Set your deployed Google Apps Script Web App URL here
+        // CONFIGURATION: Google Apps Script Web App URL
         const APPS_SCRIPT_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwQ0djKaHy-Rglzro3fLfWCqadr2XlU9ssduus7b0WLOfjE-pA_rvEWv4JkVC4SgfkY/exec';
         const TARGET_GOAL_KM = 65.00;
         const AUTO_REFRESH_INTERVAL_MS = 300000; // 5 Minutes
@@ -371,7 +393,7 @@
         const LEADERBOARD_ITEMS_PER_PAGE = 10;
         let processedTabDataset = [];
 
-        // ACTIVITY STREAM GLOBAL STATE (FOR SEARCH & 10-ITEM PAGINATION)
+        // ACTIVITY STREAM GLOBAL STATE (SEARCH & 10-ITEM PAGINATION)
         let globalActivityLogs = [];
         let filteredActivityLogs = [];
         let currentActivityPage = 1;
@@ -383,7 +405,7 @@
             return isNaN(num) ? '0.00' : num.toFixed(2);
         }
 
-        // GENERAL FLEXIBLE COUNTER ANIMATION (INTEGERS & DECIMALS FOR OVERVIEW STATS CARDS)
+        // ANIMATE COUNTER FOR OVERVIEW STATS CARDS
         function animateCounter(element, start, end, duration, decimals = 0, suffix = '') {
             if (!element) return;
             let startTimestamp = null;
@@ -403,7 +425,7 @@
             window.requestAnimationFrame(step);
         }
 
-        // ANIMATED COUNTER FOR DISTANCE NUMBERS (0.00 -> Target KM)
+        // ANIMATED COUNTER FOR DISTANCE NUMBERS
         function animateValue(element, start, end, duration) {
             if (!element) return;
             let startTimestamp = null;
@@ -420,7 +442,7 @@
             window.requestAnimationFrame(step);
         }
 
-        // ANIMATED COUNTER FOR PROGRESS PERCENTAGE (0.0% -> Target %)
+        // ANIMATED COUNTER FOR PROGRESS PERCENTAGE
         function animateValuePct(element, start, end, duration) {
             if (!element) return;
             let startTimestamp = null;
@@ -437,7 +459,7 @@
             window.requestAnimationFrame(step);
         }
 
-        // HELPER FUNCTION: FORMAT DATE & TIME CLEANLY WITH FLEXIBLE ISO/DATETIME PARSING
+        // HELPER FUNCTION: FORMAT DATE & TIME CLEANLY
         function formatDateTime(timestampStr) {
             if (!timestampStr || timestampStr === '-' || timestampStr === 'N/A') return '-';
             try {
@@ -447,7 +469,7 @@
                 }
                 const d = new Date(cleanStr);
                 if (isNaN(d.getTime())) return timestampStr;
-                const datePart = d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+                const datePart = d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
                 const timePart = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
                 return `${datePart} • ${timePart}`;
             } catch (e) {
@@ -483,7 +505,7 @@
             return rawTime.toString();
         }
 
-        // HELPER FUNCTION: CALCULATE AVERAGE SPEED IN KM/H FROM MOVING TIME & DISTANCE
+        // HELPER FUNCTION: CALCULATE AVERAGE SPEED
         function getSpeedKmh(movingTimeStr, distanceKm, rawSpeed) {
             if (rawSpeed && !isNaN(parseFloat(rawSpeed))) {
                 return parseFloat(rawSpeed).toFixed(1);
@@ -518,23 +540,20 @@
             return '';
         }
 
-        // HELPER TO CONVERT HH:MM:SS TO SECONDS FOR TIE-BREAKING SORT
         function hmsToSecs(str) {
             if (!str || typeof str !== 'string' || !str.includes(':')) return 0;
             const parts = str.split(':').map(Number);
             return parts.length === 3 ? parts[0] * 3600 + parts[1] * 60 + parts[2] : parts[0] * 60 + parts[1];
         }
 
-        // INIT APP & AUTO-REFRESH TIMER
+        // INIT APP & TIMER
         window.addEventListener('DOMContentLoaded', () => {
             fetchLiveBackendData(false);
             startAutoRefreshTimer();
         });
 
-        // BACKGROUND TIMER CONTROLLER
         function startAutoRefreshTimer() {
             if (autoRefreshTimer) clearInterval(autoRefreshTimer);
-            
             autoRefreshTimer = setInterval(() => {
                 if (!document.hidden) {
                     fetchLiveBackendData(false);
@@ -544,7 +563,7 @@
         
         // FETCH DATA FROM GOOGLE APPS SCRIPT WEB APP
         async function fetchLiveBackendData(userInitiated = false) {
-            const refreshBtnIcon = document.querySelector('header button[title="Refresh Sync"] i');
+            const refreshBtnIcon = document.querySelector('header button[title="Refresh Sync Data"] i');
             if (userInitiated && refreshBtnIcon) {
                 refreshBtnIcon.classList.add('fa-spin');
             }
@@ -552,7 +571,7 @@
             if (!APPS_SCRIPT_WEB_APP_URL || APPS_SCRIPT_WEB_APP_URL === 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE') {
                 finisherLogGlobal = [];
                 renderDashboard(sampleLeaderboard, sampleActivityLogs);
-                if (userInitiated) showToast("Using sample data. Configure APPS_SCRIPT_WEB_APP_URL in JavaScript.");
+                if (userInitiated) showToast("Using sample data mode.");
                 if (refreshBtnIcon) refreshBtnIcon.classList.remove('fa-spin');
                 return;
             }
@@ -567,14 +586,14 @@
 
                 if (data.leaderboard && data.activityLog) {
                     renderDashboard(data.leaderboard, data.activityLog);
-                    if (userInitiated) showToast("Successfully synced live data!");
+                    if (userInitiated) showToast("Successfully synced live CYCLING data!");
                 } else {
                     renderDashboard(sampleLeaderboard, sampleActivityLogs);
                 }
             } catch (err) {
                 console.error("Error fetching live backend data:", err);
                 renderDashboard(sampleLeaderboard, sampleActivityLogs);
-                if (userInitiated) showToast("Failed to fetch endpoint data. Displaying fallback data.");
+                if (userInitiated) showToast("Displaying fallback data.");
             } finally {
                 if (refreshBtnIcon) {
                     setTimeout(() => refreshBtnIcon.classList.remove('fa-spin'), 500);
@@ -588,21 +607,18 @@
             renderOverviewHeaderStats(globalLeaderboardRaw);
             renderPodium(globalLeaderboardRaw);
             
-            // Process and render active Leaderboard tab with pagination
             filterLeaderboardData();
-
-            // Setup & Render Activity Log with Search + Pagination
             setupActivityLogData(activityLog);
             
             const now = new Date();
             document.getElementById('syncStatusTag').innerText = `Updated: ${now.toLocaleTimeString()}`;
         }
 
-        // 1. OVERVIEW STATS (ANIMATES NUMERICAL VALUES ON LOAD/SYNC)
+        // 1. OVERVIEW STATS CARDS
         function renderOverviewHeaderStats(leaderboard) {
             const targetEl = document.getElementById('statTargetGoal');
             if (targetEl) {
-                animateCounter(targetEl, 0, TARGET_GOAL_KM, 1200, 2, '<span class="text-xs font-normal text-gray-400">km</span>');
+                animateCounter(targetEl, 0, TARGET_GOAL_KM, 1200, 2, '<span class="text-xs font-normal text-slate-400">km</span>');
             }
 
             const ridersEl = document.getElementById('statTotalRiders');
@@ -613,7 +629,7 @@
             const grandTotalDist = leaderboard.reduce((sum, r) => sum + (parseFloat(r.total_distance_km) || 0), 0);
             const distEl = document.getElementById('statTotalDistance');
             if (distEl) {
-                animateCounter(distEl, 0, grandTotalDist, 1200, 2, '<span class="text-xs font-normal text-gray-400">km</span>');
+                animateCounter(distEl, 0, grandTotalDist, 1200, 2, '<span class="text-xs font-normal text-slate-400">km</span>');
             }
 
             const totalFinishers = leaderboard.filter(r => r.finisher_status === 'FINISHED' || parseFloat(r.total_distance_km) >= TARGET_GOAL_KM).length;
@@ -623,7 +639,7 @@
             }
         }
 
-        // 2. PODIUM FINISHER TRACKER RENDERER
+        // 2. PODIUM FINISHER TRACKER RENDERER (LIGHT ELEGANT CARD THEME)
         function renderPodium(leaderboard) {
             const container = document.getElementById('podiumContainer');
 
@@ -632,16 +648,16 @@
                 .sort((a, b) => (parseInt(a.rank) || 99) - (parseInt(b.rank) || 99));
 
             const podiumConfig = [
-                { rank: 1, title: '1st Place', border: 'border-chartreuse/50', badge: 'text-chartreuse bg-chartreuse/10 border-chartreuse/30' },
-                { rank: 2, title: '2nd Place', border: 'border-smartblue/40', badge: 'text-smartblue bg-smartblue/10 border-smartblue/30' },
-                { rank: 3, title: '3rd Place', border: 'border-gray-500/40', badge: 'text-gray-300 bg-gray-500/10 border-gray-500/30' }
+                { rank: 1, title: '1st Champion', border: 'border-amber-300 bg-gradient-to-b from-amber-50/40 to-white', badge: 'text-amber-800 bg-amber-100 border-amber-300' },
+                { rank: 2, title: '2nd Runner-up', border: 'border-slate-300 bg-gradient-to-b from-slate-50/50 to-white', badge: 'text-slate-700 bg-slate-100 border-slate-300' },
+                { rank: 3, title: '3rd Place', border: 'border-amber-200 bg-gradient-to-b from-orange-50/30 to-white', badge: 'text-amber-700 bg-orange-100/60 border-amber-200' }
             ];
 
             container.innerHTML = podiumConfig.map((config, index) => {
                 const finisher = finishers[index];
 
                 if (finisher) {
-                    const avatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(finisher.athlete_name)}&background=1C2541&color=3A86FF&bold=true`;
+                    const avatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(finisher.athlete_name)}&background=EFF6FF&color=2563EB&bold=true`;
                     const distVal = parseFloat(finisher.total_distance_km) || 0;
                     const cleanTime = formatTimeValue(finisher.total_moving_time);
                     const speedVal = getSpeedKmh(cleanTime, distVal, finisher.avg_speed_km_h || finisher.avg_speed_kmh || finisher.avg_pace_min_km);
@@ -650,71 +666,71 @@
                     const formattedFinishTime = formatDateTime(rawFinishTs);
 
                     const athleteNameHtml = stravaId
-                        ? `<a href="https://www.strava.com/athletes/${stravaId}" target="_blank" rel="noopener noreferrer" class="font-bold text-white text-sm hover:text-chartreuse transition-colors flex items-center gap-1">
+                        ? `<a href="https://www.strava.com/athletes/${stravaId}" target="_blank" rel="noopener noreferrer" class="interactive-link font-bold text-xs sm:text-sm flex items-center gap-1">
                             ${finisher.athlete_name}
-                            <i class="fa-solid fa-arrow-up-right-from-square text-[9px] text-gray-400"></i>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[9px] text-slate-400"></i>
                            </a>`
-                        : `<h4 class="font-bold text-white text-sm">${finisher.athlete_name}</h4>`;
+                        : `<h3 class="font-bold text-navy text-xs sm:text-sm">${finisher.athlete_name}</h3>`;
 
                     return `
-                        <div class="podium-card bg-navy-card border ${config.border} p-4 rounded-xl flex flex-col justify-between space-y-4">
+                        <div class="podium-card bg-white border ${config.border} p-3.5 rounded-xl flex flex-col justify-between space-y-3 shadow-xs">
                             <div>
-                                <div class="flex items-start justify-between">
-                                    <div class="flex items-center space-x-3">
-                                        <img src="${avatarUrl}" alt="${finisher.athlete_name}" class="w-10 h-10 rounded-full border border-navy-border object-cover">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div class="flex items-center space-x-2.5">
+                                        <img src="${avatarUrl}" alt="${finisher.athlete_name}" class="w-9 h-9 rounded-full border border-slate-200 object-cover">
                                         <div>
                                             ${athleteNameHtml}
-                                            <p class="text-[11px] text-gray-400 mt-0.5">65 KM Target Completed</p>
+                                            <p class="text-[10px] text-slate-500 font-medium">65 KM Target Completed</p>
                                         </div>
                                     </div>
-                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded border ${config.badge}">
+                                    <span class="text-[9px] font-bold px-2 py-0.5 rounded border ${config.badge} tracking-tight">
                                         ${config.title}
                                     </span>
                                 </div>
 
-                                <!-- 3-Column Metrics Grid -->
-                                <div class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-navy-border/60 text-center">
+                                <!-- 3-Column Compact Metrics -->
+                                <div class="grid grid-cols-3 gap-1.5 mt-3 pt-2.5 border-t border-slate-100 text-center">
                                     <div>
-                                        <span class="text-[9px] uppercase tracking-wider text-gray-400 block font-medium">Distance</span>
-                                        <span class="text-xs font-bold text-white">${formatDistanceKm(finisher.total_distance_km)} km</span>
+                                        <span class="text-[8px] uppercase tracking-wider text-slate-400 block font-semibold">Distance</span>
+                                        <span class="text-xs font-extrabold text-navy font-mono">${formatDistanceKm(finisher.total_distance_km)} km</span>
                                     </div>
                                     <div>
-                                        <span class="text-[9px] uppercase tracking-wider text-gray-400 block font-medium">Avg Speed</span>
+                                        <span class="text-[8px] uppercase tracking-wider text-slate-400 block font-semibold">Avg Speed</span>
                                         <span class="text-xs font-bold text-smartblue font-mono">${speedVal} km/h</span>
                                     </div>
                                     <div>
-                                        <span class="text-[9px] uppercase tracking-wider text-gray-400 block font-medium">Moving Time</span>
-                                        <span class="text-xs font-bold text-gray-300 font-mono">${cleanTime}</span>
+                                        <span class="text-[8px] uppercase tracking-wider text-slate-400 block font-semibold">Moving Time</span>
+                                        <span class="text-xs font-bold text-slate-600 font-mono">${cleanTime}</span>
                                     </div>
                                 </div>
                             </div>
 
                             <!-- Finish Time Info Box -->
-                            <div class="pt-2 border-t border-navy-border/40 flex items-center justify-between text-[11px]">
-                                <span class="text-gray-400 font-medium">Finish Time:</span>
-                                <span class="font-mono text-chartreuse font-semibold">${formattedFinishTime}</span>
+                            <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[10px]">
+                                <span class="text-slate-500 font-medium">Finish Timestamp:</span>
+                                <span class="font-mono text-fresh font-bold">${formattedFinishTime}</span>
                             </div>
                         </div>
                     `;
                 } else {
                     return `
-                        <div class="bg-navy-card/40 border border-dashed border-navy-border p-4 rounded-xl flex flex-col justify-between space-y-3">
+                        <div class="bg-white/60 border border-dashed border-slate-200 p-3.5 rounded-xl flex flex-col justify-between space-y-3">
                             <div class="flex items-center justify-between">
-                                <span class="text-xs font-semibold text-gray-400 uppercase tracking-wider">
+                                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
                                     ${config.title}
                                 </span>
-                                <span class="text-[10px] text-gray-500 font-medium">
-                                    Unclaimed
+                                <span class="text-[9px] text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded font-medium">
+                                    Open Position
                                 </span>
                             </div>
 
-                            <div class="py-3 text-center">
-                                <div class="text-xs font-bold text-gray-300">Podium available</div>
-                                <p class="text-[11px] text-gray-500 mt-0.5">Be the next rider to complete the distance target!</p>
+                            <div class="py-2.5 text-center">
+                                <div class="text-xs font-bold text-slate-700">Podium Slot Available</div>
+                                <p class="text-[10px] text-slate-400 mt-0.5">Be the next rider to complete the distance goal!</p>
                             </div>
 
-                            <div class="w-full bg-navy rounded-full h-1 overflow-hidden">
-                                <div class="bg-smartblue/30 h-full w-0"></div>
+                            <div class="w-full bg-slate-100 rounded-full h-1 overflow-hidden">
+                                <div class="bg-smartblue/20 h-full w-0"></div>
                             </div>
                         </div>
                     `;
@@ -722,11 +738,10 @@
             }).join('');
         }
 
-        // LEADERBOARD DATA FILTER & SORT CONTROLLER
+        // LEADERBOARD FILTER & SORT
         function filterLeaderboardData() {
             const query = (document.getElementById('searchInput').value || '').toLowerCase().trim();
             
-            // 1. Base Search Filter
             let filtered = globalLeaderboardRaw.filter(rider => {
                 if (!query) return true;
                 const name = (rider.athlete_name || '').toLowerCase();
@@ -735,12 +750,9 @@
                 return name.includes(query) || status.includes(query) || dist.includes(query);
             });
 
-            // 2. Sort depending on active tab
             if (currentActiveTab === 'leaderboard') {
-                // Main Standings (by Rank)
                 processedTabDataset = [...filtered].sort((a, b) => (parseInt(a.rank) || 999) - (parseInt(b.rank) || 999));
             } else if (currentActiveTab === 'distance') {
-                // By Distance
                 processedTabDataset = [...filtered].sort((a, b) => {
                     const distA = parseFloat(a.total_distance_km) || 0;
                     const distB = parseFloat(b.total_distance_km) || 0;
@@ -750,7 +762,6 @@
                     return hmsToSecs(a.total_moving_time) - hmsToSecs(b.total_moving_time);
                 });
             } else if (currentActiveTab === 'finishtime') {
-                // By Finish Time
                 processedTabDataset = [...filtered].sort((a, b) => {
                     const isFinA = a.finisher_status === 'FINISHED' || parseFloat(a.total_distance_km) >= TARGET_GOAL_KM;
                     const isFinB = b.finisher_status === 'FINISHED' || parseFloat(b.total_distance_km) >= TARGET_GOAL_KM;
@@ -772,7 +783,7 @@
             renderCurrentLeaderboardTab();
         }
 
-        // RENDER ACTIVE LEADERBOARD TAB WITH 10-ITEM PAGINATION
+        // RENDER ACTIVE COMPACT TAB
         function renderCurrentLeaderboardTab() {
             const totalItems = processedTabDataset.length;
             const totalPages = Math.ceil(totalItems / LEADERBOARD_ITEMS_PER_PAGE) || 1;
@@ -795,12 +806,12 @@
             updateLeaderboardPaginationControls(totalItems > 0 ? startIndex + 1 : 0, endIndex, totalItems, totalPages);
         }
 
-        // 3. TAB 1: MAIN LEADERBOARD TABLE RENDERER WITH FLUID ANIMATIONS
+        // TAB 1: MAIN LEADERBOARD COMPACT VIEW (PERCENTAGE MOVED TO ROW 3)
         function renderLeaderboardTable(leaderboardPageData) {
             const tbody = document.getElementById('leaderboardBody');
 
             if (!leaderboardPageData || leaderboardPageData.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="3" class="py-6 text-center text-gray-400 text-xs">No riders found.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="3" class="py-4 text-center text-slate-400 text-xs">No riders found.</td></tr>`;
                 return;
             }
 
@@ -815,86 +826,101 @@
                 const rawFinishTs = getAthleteFinishTimestamp(rider);
                 const formattedFinishTime = formatDateTime(rawFinishTs);
 
+                // Row 1: Rider Name (Single full line)
                 const athleteNameHtml = stravaId
-                    ? `<a href="https://www.strava.com/athletes/${stravaId}" target="_blank" rel="noopener noreferrer" class="font-bold text-white hover:text-chartreuse transition-colors">
+                    ? `<a href="https://www.strava.com/athletes/${stravaId}" target="_blank" rel="noopener noreferrer" class="interactive-link font-bold whitespace-nowrap">
                         ${rider.athlete_name}
                        </a>`
-                    : `<span class="font-bold text-white">${rider.athlete_name}</span>`;
+                    : `<span class="font-bold text-navy whitespace-nowrap">${rider.athlete_name}</span>`;
 
-                const statusBadgeHtml = isFinisher
-                    ? `<span class="text-[10px] text-chartreuse font-bold">FINISHER</span>`
-                    : `<span class="text-[10px] text-gray-400 font-medium">IN PROGRESS</span>`;
+                // Row 2: Status Text (No border box)
+                const statusTextHtml = isFinisher
+                    ? `<span class="text-[10px] text-fresh font-bold">FINISHER</span>`
+                    : `<span class="text-[10px] text-slate-400 font-medium">IN PROGRESS</span>`;
 
-                const totalRunsHtml = `<span class="text-[11px] text-gray-400 font-medium flex items-center gap-1">
-                    <i class="fa-solid fa-person-biking text-[10px] text-smartblue"></i> ${totalRuns} ${totalRuns === 1 ? 'Ride' : 'Rides'}
+                // Row 3: Finish Time Date with Clock Icon (no "Finish Time:" text prefix)
+                const finishTimeTextHtml = isFinisher && formattedFinishTime !== '-'
+                    ? `<span class="text-[10px] font-mono text-fresh font-semibold flex items-center gap-1">
+                        <i class="fa-regular fa-clock text-[9px]"></i> ${formattedFinishTime}
+                       </span>`
+                    : `<span class="text-[10px] font-mono text-slate-400 flex items-center gap-1">
+                        <i class="fa-regular fa-clock text-[9px]"></i> -
+                       </span>`;
+
+                // Distance Column Row 3: Rides/Activity count
+                const totalRunsHtml = `<span class="text-[10px] text-slate-400 font-medium flex items-center gap-1">
+                    <i class="fa-solid fa-person-biking text-[9px] text-smartblue"></i> ${totalRuns} ${totalRuns === 1 ? 'Ride' : 'Rides'}
                 </span>`;
 
-                const finishTimeLineHtml = isFinisher && formattedFinishTime !== '-'
-                    ? `<div class="flex items-center justify-between text-[11px] font-mono text-chartreuse font-bold">
-                        <span>Finish Time:</span>
-                        <span>${formattedFinishTime}</span>
-                       </div>`
-                    : `<div class="flex items-center justify-between text-[11px] font-mono text-gray-500">
-                        <span>Finish Time:</span>
-                        <span>-</span>
-                       </div>`;
-
                 return `
-                    <tr class="hover:bg-navy/40 transition-colors">
-                        <td class="py-3 px-4 font-bold ${rank <= 3 ? 'text-chartreuse' : 'text-gray-300'} text-center">
+                    <tr class="hover:bg-slate-50/80 transition-colors">
+                        <td class="py-2 px-3 font-bold ${rank <= 3 ? 'text-smartblue' : 'text-slate-600'} text-center text-xs align-top pt-2.5">
                             ${rank <= 3 ? `#${rank}` : rank}
                         </td>
-                        <td class="py-3 px-4">
+                        <!-- COLUMN 1: RIDER (3 ROWS) -->
+                        <td class="py-2 px-3">
                             <div class="flex flex-col space-y-0.5">
-                                <div>${athleteNameHtml}</div>
-                                <div>${statusBadgeHtml}</div>
-                                <div>${totalRunsHtml}</div>
+                                <!-- Row 1: Rider Name -->
+                                <div class="text-xs">
+                                    ${athleteNameHtml}
+                                </div>
+                                <!-- Row 2: Progress Status Text -->
+                                <div>
+                                    ${statusTextHtml}
+                                </div>
+                                <!-- Row 3: Finish Time Date with Clock Icon -->
+                                <div>
+                                    ${finishTimeTextHtml}
+                                </div>
                             </div>
                         </td>
-                        <td class="py-3 px-4 min-w-[200px]">
+                        <!-- COLUMN 2: DISTANCE PROGRESS (3 ROWS) -->
+                        <td class="py-2 px-3 min-w-[180px]">
                             <div class="flex flex-col space-y-1">
+                                <!-- Row 1: Status Distance Progress -->
+                                <div class="flex items-center justify-start text-xs font-mono">
+                                    <span class="font-extrabold text-navy"><span class="distance-num-anim" data-target="${distance}">0.00</span> / <span class="text-slate-400 font-normal text-[11px]">${formatDistanceKm(TARGET_GOAL_KM)} km</span></span>
+                                </div>
+                                <!-- Row 2: Progress Bar -->
+                                <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+                                    <div class="h-full ${isFinisher ? 'bg-emerald-500' : 'bg-smartblue'} progress-bar-fluid" style="width: 0%; transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);" data-progress="${progressPct}%"></div>
+                                </div>
+                                <!-- Row 3: Rides Count (Left) & Distance Percentage (Right) -->
                                 <div class="flex items-center justify-between text-xs font-mono">
-                                    <span class="font-bold text-white"><span class="distance-num-anim" data-target="${distance}">0.00</span> / <span class="text-gray-400 font-normal">${formatDistanceKm(TARGET_GOAL_KM)} km</span></span>
-                                    <span class="text-[11px] distance-pct-anim ${isFinisher ? 'text-chartreuse font-bold' : 'text-gray-400'}" data-target-pct="${progressPctNum}">0.0%</span>
+                                    ${totalRunsHtml}
+                                    <span class="text-[10px] distance-pct-anim font-bold ${isFinisher ? 'text-fresh' : 'text-slate-500'}" data-target-pct="${progressPctNum}">0.0%</span>
                                 </div>
-                                <div class="w-full bg-navy rounded-full h-1.5 overflow-hidden">
-                                    <div class="h-full ${isFinisher ? 'bg-chartreuse' : 'bg-smartblue'} progress-bar-fluid" style="width: 0%; transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);" data-progress="${progressPct}%"></div>
-                                </div>
-                                ${finishTimeLineHtml}
                             </div>
                         </td>
                     </tr>
                 `;
             }).join('');
 
-            // REFLOW DELAY TO TRIGGER SMOOTH TRANSITIONS & ANIMATIONS ON RENDER
+            // ANIMATION TIMERS
             setTimeout(() => {
-                // 1. Fluid Progress Bar Fill
                 document.querySelectorAll('#leaderboardBody .progress-bar-fluid').forEach(bar => {
                     const targetProgress = bar.getAttribute('data-progress');
                     bar.style.width = targetProgress;
                 });
 
-                // 2. Distance Number Count-up Animation
                 document.querySelectorAll('#leaderboardBody .distance-num-anim').forEach(numEl => {
                     const targetVal = parseFloat(numEl.getAttribute('data-target')) || 0;
-                    animateValue(numEl, 0, targetVal, 1200);
+                    animateValue(numEl, 0, targetVal, 1000);
                 });
 
-                // 3. Distance Percentage Count-up Animation
                 document.querySelectorAll('#leaderboardBody .distance-pct-anim').forEach(pctEl => {
                     const targetPct = parseFloat(pctEl.getAttribute('data-target-pct')) || 0;
-                    animateValuePct(pctEl, 0, targetPct, 1200);
+                    animateValuePct(pctEl, 0, targetPct, 1000);
                 });
-            }, 50);
+            }, 40);
         }
 
-        // 4. TAB 2: LEADERBOARD BY DISTANCE TABLE RENDERER
+        // TAB 2: LEADERBOARD BY DISTANCE COMPACT VIEW (3-ROW RIDER & 2-ROW TOTAL DISTANCE)
         function renderLeaderboardDistTable(leaderboardPageData) {
             const tbody = document.getElementById('leaderboardDistBody');
 
             if (!leaderboardPageData || leaderboardPageData.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="3" class="py-6 text-center text-gray-400 text-xs">No riders found.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="3" class="py-4 text-center text-slate-400 text-xs">No riders found.</td></tr>`;
                 return;
             }
 
@@ -904,36 +930,66 @@
                 const distance = parseFloat(rider.total_distance_km) || 0;
                 const stravaId = rider.strava_id || rider.athlete_id || '';
                 const totalRuns = rider.total_activities || rider.activities || 1;
+                const rawFinishTs = getAthleteFinishTimestamp(rider);
+                const formattedFinishTime = formatDateTime(rawFinishTs);
 
+                // Rider Column - Row 1: Rider Name (Single full line)
                 const athleteNameHtml = stravaId
-                    ? `<a href="https://www.strava.com/athletes/${stravaId}" target="_blank" rel="noopener noreferrer" class="font-bold text-white hover:text-chartreuse transition-colors">
+                    ? `<a href="https://www.strava.com/athletes/${stravaId}" target="_blank" rel="noopener noreferrer" class="interactive-link font-bold whitespace-nowrap">
                         ${rider.athlete_name}
                        </a>`
-                    : `<span class="font-bold text-white">${rider.athlete_name}</span>`;
+                    : `<span class="font-bold text-navy whitespace-nowrap">${rider.athlete_name}</span>`;
 
-                const statusBadgeHtml = isFinisher
-                    ? `<span class="text-[10px] text-chartreuse font-bold">FINISHER</span>`
-                    : `<span class="text-[10px] text-gray-400 font-medium">IN PROGRESS</span>`;
+                // Rider Column - Row 2: Progress Status Text (No border box)
+                const statusTextHtml = isFinisher
+                    ? `<span class="text-[10px] text-fresh font-bold">FINISHER</span>`
+                    : `<span class="text-[10px] text-slate-400 font-medium">IN PROGRESS</span>`;
 
-                const totalRunsHtml = `<span class="text-[11px] text-gray-400 font-medium flex items-center gap-1">
-                    <i class="fa-solid fa-person-biking text-[10px] text-smartblue"></i> Activity: ${totalRuns}
+                // Rider Column - Row 3: Finish Time Date with Clock Icon (no "Finish Time:" text prefix)
+                const finishTimeTextHtml = isFinisher && formattedFinishTime !== '-'
+                    ? `<span class="text-[10px] font-mono text-fresh font-semibold flex items-center gap-1">
+                        <i class="fa-regular fa-clock text-[9px]"></i> ${formattedFinishTime}
+                       </span>`
+                    : `<span class="text-[10px] font-mono text-slate-400 flex items-center gap-1">
+                        <i class="fa-regular fa-clock text-[9px]"></i> -
+                       </span>`;
+
+                // Total Distance Column - Row 2: Rides/Activity count
+                const totalRunsHtml = `<span class="text-[10px] text-slate-400 font-medium flex items-center gap-1">
+                    <i class="fa-solid fa-person-biking text-[9px] text-smartblue"></i> ${totalRuns} ${totalRuns === 1 ? 'Ride' : 'Rides'}
                 </span>`;
 
                 return `
-                    <tr class="hover:bg-navy/40 transition-colors">
-                        <td class="py-3 px-4 font-bold text-gray-300 text-center">${rank}</td>
-                        <td class="py-3 px-4">
+                    <tr class="hover:bg-slate-50/80 transition-colors">
+                        <td class="py-2 px-3 font-bold text-slate-600 text-center text-xs align-top pt-2.5">${rank}</td>
+                        <!-- COLUMN 1: RIDER (3 ROWS) -->
+                        <td class="py-2 px-3">
                             <div class="flex flex-col space-y-0.5">
-                                <div>${athleteNameHtml}</div>
-                                <div>${statusBadgeHtml}</div>
+                                <!-- Row 1: Rider Name -->
+                                <div class="text-xs">
+                                    ${athleteNameHtml}
+                                </div>
+                                <!-- Row 2: Progress Status Text -->
+                                <div>
+                                    ${statusTextHtml}
+                                </div>
+                                <!-- Row 3: Finish Time Date with Clock Icon -->
+                                <div>
+                                    ${finishTimeTextHtml}
+                                </div>
                             </div>
                         </td>
-                        <td class="py-3 px-4">
+                        <!-- COLUMN 2: TOTAL DISTANCE (2 ROWS) -->
+                        <td class="py-2 px-3 align-top pt-2.5">
                             <div class="flex flex-col space-y-0.5">
-                                <div class="font-bold text-white font-mono">
+                                <!-- Row 1: Total Distance -->
+                                <div class="font-bold text-navy font-mono text-xs">
                                     ${formatDistanceKm(distance)} km
                                 </div>
-                                <div>${totalRunsHtml}</div>
+                                <!-- Row 2: Rides/Activity Count -->
+                                <div>
+                                    ${totalRunsHtml}
+                                </div>
                             </div>
                         </td>
                     </tr>
@@ -941,12 +997,12 @@
             }).join('');
         }
 
-        // 5. TAB 3: LEADERBOARD BY FINISH TIME TABLE RENDERER
+        // TAB 3: LEADERBOARD BY FINISH TIME COMPACT VIEW (2-ROW RIDER)
         function renderLeaderboardTimeTable(leaderboardPageData) {
             const tbody = document.getElementById('leaderboardTimeBody');
 
             if (!leaderboardPageData || leaderboardPageData.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="3" class="py-6 text-center text-gray-400 text-xs">No riders found.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="3" class="py-4 text-center text-slate-400 text-xs">No riders found.</td></tr>`;
                 return;
             }
 
@@ -954,47 +1010,47 @@
                 const rank = (currentLeaderboardPage - 1) * LEADERBOARD_ITEMS_PER_PAGE + index + 1;
                 const isFinisher = rider.finisher_status === 'FINISHED' || parseFloat(rider.total_distance_km) >= TARGET_GOAL_KM;
                 const stravaId = rider.strava_id || rider.athlete_id || '';
-                const totalRuns = rider.total_activities || rider.activities || 1;
                 const rawFinishTs = getAthleteFinishTimestamp(rider);
                 const formattedFinishTime = formatDateTime(rawFinishTs);
 
+                // Rider Column - Row 1: Rider Name (Single full line)
                 const athleteNameHtml = stravaId
-                    ? `<a href="https://www.strava.com/athletes/${stravaId}" target="_blank" rel="noopener noreferrer" class="font-bold text-white hover:text-chartreuse transition-colors">
+                    ? `<a href="https://www.strava.com/athletes/${stravaId}" target="_blank" rel="noopener noreferrer" class="interactive-link font-bold whitespace-nowrap">
                         ${rider.athlete_name}
                        </a>`
-                    : `<span class="font-bold text-white">${rider.athlete_name}</span>`;
+                    : `<span class="font-bold text-navy whitespace-nowrap">${rider.athlete_name}</span>`;
 
-                const statusBadgeHtml = isFinisher
-                    ? `<span class="text-[10px] text-chartreuse font-bold">FINISHER</span>`
-                    : `<span class="text-[10px] text-gray-400 font-medium">IN PROGRESS</span>`;
-
-                const totalRunsHtml = `<span class="text-[11px] text-gray-400 font-medium flex items-center gap-1">
-                    <i class="fa-solid fa-person-biking text-[10px] text-smartblue"></i> Activity: ${totalRuns}
-                </span>`;
+                // Rider Column - Row 2: Progress Status Text (No border box)
+                const statusTextHtml = isFinisher
+                    ? `<span class="text-[10px] text-fresh font-bold">FINISHER</span>`
+                    : `<span class="text-[10px] text-slate-400 font-medium">IN PROGRESS</span>`;
 
                 return `
-                    <tr class="hover:bg-navy/40 transition-colors">
-                        <td class="py-3 px-4 font-bold text-gray-300 text-center">${rank}</td>
-                        <td class="py-3 px-4">
+                    <tr class="hover:bg-slate-50/80 transition-colors">
+                        <td class="py-2 px-3 font-bold text-slate-600 text-center text-xs align-top pt-2.5">${rank}</td>
+                        <!-- COLUMN 1: RIDER (2 ROWS) -->
+                        <td class="py-2 px-3">
                             <div class="flex flex-col space-y-0.5">
-                                <div>${athleteNameHtml}</div>
-                                <div>${statusBadgeHtml}</div>
+                                <!-- Row 1: Rider Name -->
+                                <div class="text-xs">
+                                    ${athleteNameHtml}
+                                </div>
+                                <!-- Row 2: Progress Status Text -->
+                                <div>
+                                    ${statusTextHtml}
+                                </div>
                             </div>
                         </td>
-                        <td class="py-3 px-4">
-                            <div class="flex flex-col space-y-0.5">
-                                <div class="font-bold text-chartreuse font-mono">
-                                    ${formattedFinishTime}
-                                </div>
-                                <div>${totalRunsHtml}</div>
-                            </div>
+                        <!-- COLUMN 2: FINISH TIME -->
+                        <td class="py-2 px-3 align-top pt-2.5">
+                            <span class="font-mono text-xs ${isFinisher ? 'text-fresh font-bold' : 'text-slate-400'}">${formattedFinishTime}</span>
                         </td>
                     </tr>
                 `;
             }).join('');
         }
 
-        // UPDATE LEADERBOARD PAGINATION CONTROLS STATE & BUTTONS
+        // UPDATE PAGINATION CONTROLS FOR LEADERBOARD
         function updateLeaderboardPaginationControls(startItem, endItem, totalItems, totalPages) {
             const infoEl = document.getElementById('leaderboardPaginationInfo');
             const prevBtn = document.getElementById('btnPrevLeaderboardPage');
@@ -1009,27 +1065,25 @@
             let pageButtonsHtml = '';
             for (let i = 1; i <= totalPages; i++) {
                 if (i === currentLeaderboardPage) {
-                    pageButtonsHtml += `<span class="text-chartreuse font-bold">${i}</span>`;
+                    pageButtonsHtml += `<span class="px-2 py-0.5 bg-smartblue text-white font-bold rounded text-[11px]">${i}</span>`;
                 } else {
-                    pageButtonsHtml += `<button onclick="goToLeaderboardPage(${i})" class="text-gray-400 hover:text-white transition-colors">${i}</button>`;
+                    pageButtonsHtml += `<button onclick="goToLeaderboardPage(${i})" class="px-2 py-0.5 text-slate-600 hover:text-smartblue active:text-navy transition-colors font-medium text-[11px]">${i}</button>`;
                 }
             }
             pageNumbersEl.innerHTML = pageButtonsHtml;
         }
 
-        // CHANGE LEADERBOARD PAGE (PREVIOUS / NEXT)
         function changeLeaderboardPage(delta) {
             currentLeaderboardPage += delta;
             renderCurrentLeaderboardTab();
         }
 
-        // GO TO SPECIFIC LEADERBOARD PAGE
         function goToLeaderboardPage(pageNum) {
             currentLeaderboardPage = pageNum;
             renderCurrentLeaderboardTab();
         }
 
-        // 6. SETUP ACTIVITY LOG DATA & INITIALIZE PAGINATION
+        // 6. SETUP ACTIVITY LOG & INITIALIZE PAGINATION
         function setupActivityLogData(activityLog) {
             if (!activityLog || activityLog.length === 0) {
                 globalActivityLogs = [];
@@ -1054,7 +1108,6 @@
             filterActivityData();
         }
 
-        // ACTIVITY STREAM SEARCH FILTER HANDLER
         function filterActivityData() {
             const query = (document.getElementById('activitySearchInput').value || '').toLowerCase().trim();
             
@@ -1074,13 +1127,13 @@
             renderActivityLogTable();
         }
 
-        // RENDER PAGINATED ACTIVITY LOG TABLE
+        // RENDER PAGINATED COMPACT ACTIVITY FEED
         function renderActivityLogTable() {
             const tbody = document.getElementById('activityLogBody');
             const totalItems = filteredActivityLogs.length;
 
             if (totalItems === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-gray-400 text-xs">No activity log entries found.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="6" class="py-4 text-center text-slate-400 text-xs">No activity log entries found.</td></tr>`;
                 updateActivityPaginationControls(0, 0, 0, 0);
                 return;
             }
@@ -1103,19 +1156,19 @@
                 const stravaId = log.strava_id || log.athlete_id || '';
 
                 const nameHtml = stravaId
-                    ? `<a href="https://www.strava.com/athletes/${stravaId}" target="_blank" rel="noopener noreferrer" class="font-semibold text-white hover:text-chartreuse transition-colors">
+                    ? `<a href="https://www.strava.com/athletes/${stravaId}" target="_blank" rel="noopener noreferrer" class="interactive-link font-bold">
                         ${log.athlete_name}
                        </a>`
-                    : `<span class="font-semibold text-white">${log.athlete_name}</span>`;
+                    : `<span class="font-bold text-navy">${log.athlete_name}</span>`;
 
                 return `
-                    <tr class="hover:bg-navy/40 transition-colors">
-                        <td class="py-3 px-4">${nameHtml}</td>
-                        <td class="py-3 px-4 font-semibold text-white font-mono">${formatDistanceKm(distKm)} km</td>
-                        <td class="py-3 px-4 font-mono text-smartblue font-semibold">${speedVal} km/h</td>
-                        <td class="py-3 px-4 font-mono text-gray-300">${log.elevation_m || log.elevation || 0} m</td>
-                        <td class="py-3 px-4 font-mono text-gray-300">${cleanMovingTime}</td>
-                        <td class="py-3 px-4 text-right font-mono text-gray-400">${formattedTimestamp}</td>
+                    <tr class="hover:bg-slate-50/80 transition-colors">
+                        <td class="py-2 px-3">${nameHtml}</td>
+                        <td class="py-2 px-3 font-semibold text-navy font-mono">${formatDistanceKm(distKm)} km</td>
+                        <td class="py-2 px-3 font-mono text-smartblue font-semibold">${speedVal} km/h</td>
+                        <td class="py-2 px-3 font-mono text-slate-500">${log.elevation_m || log.elevation || 0} m</td>
+                        <td class="py-2 px-3 font-mono text-slate-500">${cleanMovingTime}</td>
+                        <td class="py-2 px-3 text-right font-mono text-slate-400 text-[11px]">${formattedTimestamp}</td>
                     </tr>
                 `;
             }).join('');
@@ -1123,7 +1176,6 @@
             updateActivityPaginationControls(startIndex + 1, endIndex, totalItems, totalPages);
         }
 
-        // UPDATE PAGINATION CONTROL STATE & BUTTONS
         function updateActivityPaginationControls(startItem, endItem, totalItems, totalPages) {
             const infoEl = document.getElementById('activityPaginationInfo');
             const prevBtn = document.getElementById('btnPrevActivityPage');
@@ -1138,27 +1190,25 @@
             let pageButtonsHtml = '';
             for (let i = 1; i <= totalPages; i++) {
                 if (i === currentActivityPage) {
-                    pageButtonsHtml += `<span class="text-chartreuse font-bold">${i}</span>`;
+                    pageButtonsHtml += `<span class="px-2 py-0.5 bg-smartblue text-white font-bold rounded text-[11px]">${i}</span>`;
                 } else {
-                    pageButtonsHtml += `<button onclick="goToActivityPage(${i})" class="text-gray-400 hover:text-white transition-colors">${i}</button>`;
+                    pageButtonsHtml += `<button onclick="goToActivityPage(${i})" class="px-2 py-0.5 text-slate-600 hover:text-smartblue active:text-navy transition-colors font-medium text-[11px]">${i}</button>`;
                 }
             }
             pageNumbersEl.innerHTML = pageButtonsHtml;
         }
 
-        // CHANGE ACTIVITY PAGE (PREVIOUS / NEXT)
         function changeActivityPage(delta) {
             currentActivityPage += delta;
             renderActivityLogTable();
         }
 
-        // GO TO SPECIFIC ACTIVITY PAGE
         function goToActivityPage(pageNum) {
             currentActivityPage = pageNum;
             renderActivityLogTable();
         }
 
-        // TAB SWITCHING (LEADERBOARD STREAM TABS ONLY)
+        // TAB SWITCHING CONTROLLER
         function switchTab(tabName) {
             currentActiveTab = tabName;
             currentLeaderboardPage = 1;
@@ -1171,8 +1221,8 @@
             const tabBtnLeaderboardDist = document.getElementById('tabBtnLeaderboardDist');
             const tabBtnLeaderboardTime = document.getElementById('tabBtnLeaderboardTime');
 
-            const activeBtnClass = "text-xs font-bold text-chartreuse border-b-2 border-chartreuse pb-1 transition-colors flex items-center gap-1.5";
-            const inactiveBtnClass = "text-xs font-medium text-gray-400 hover:text-white pb-1 transition-colors flex items-center gap-1.5";
+            const activeBtnClass = "text-xs font-bold text-smartblue border-b-2 border-smartblue pb-1 transition-colors flex items-center gap-1.5";
+            const inactiveBtnClass = "text-xs font-semibold text-slate-500 hover:text-smartblue active:text-navy pb-1 transition-colors flex items-center gap-1.5";
 
             if (tabName === 'leaderboard') {
                 leaderboardTab.classList.remove('hidden');
@@ -1203,7 +1253,7 @@
             filterLeaderboardData();
         }
 
-        // TOAST NOTIFICATION
+        // TOAST NOTIFICATION CONTROLLER
         function showToast(msg) {
             const toast = document.getElementById('toast');
             document.getElementById('toastMessage').innerText = msg;
