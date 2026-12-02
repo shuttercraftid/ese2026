@@ -802,7 +802,7 @@
             updateLeaderboardPaginationControls(totalItems > 0 ? startIndex + 1 : 0, endIndex, totalItems, totalPages);
         }
 
-        // TAB 1: MAIN LEADERBOARD COMPACT VIEW (3-ROW RIDER & 3-ROW DISTANCE)
+        // TAB 1: MAIN LEADERBOARD COMPACT VIEW (PERCENTAGE MOVED TO ROW 3)
         function renderLeaderboardTable(leaderboardPageData) {
             const tbody = document.getElementById('leaderboardBody');
 
@@ -874,17 +874,17 @@
                         <td class="py-2 px-3 min-w-[180px]">
                             <div class="flex flex-col space-y-1">
                                 <!-- Row 1: Status Distance Progress -->
-                                <div class="flex items-center justify-between text-xs font-mono">
+                                <div class="flex items-center justify-start text-xs font-mono">
                                     <span class="font-extrabold text-navy"><span class="distance-num-anim" data-target="${distance}">0.00</span> / <span class="text-slate-400 font-normal text-[11px]">${formatDistanceKm(TARGET_GOAL_KM)} km</span></span>
-                                    <span class="text-[10px] distance-pct-anim font-bold ${isFinisher ? 'text-fresh' : 'text-slate-500'}" data-target-pct="${progressPctNum}">0.0%</span>
                                 </div>
                                 <!-- Row 2: Progress Bar -->
                                 <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
                                     <div class="h-full ${isFinisher ? 'bg-emerald-500' : 'bg-smartblue'} progress-bar-fluid" style="width: 0%; transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);" data-progress="${progressPct}%"></div>
                                 </div>
-                                <!-- Row 3: Rides/Activity Count -->
-                                <div class="flex items-center justify-start">
+                                <!-- Row 3: Rides Count (Left) & Distance Percentage (Right) -->
+                                <div class="flex items-center justify-between text-xs font-mono">
                                     ${totalRunsHtml}
+                                    <span class="text-[10px] distance-pct-anim font-bold ${isFinisher ? 'text-fresh' : 'text-slate-500'}" data-target-pct="${progressPctNum}">0.0%</span>
                                 </div>
                             </div>
                         </td>
@@ -911,7 +911,7 @@
             }, 40);
         }
 
-        // TAB 2: LEADERBOARD BY DISTANCE COMPACT VIEW (UPDATED LAYOUT: 3-ROW RIDER & 2-ROW TOTAL DISTANCE)
+        // TAB 2: LEADERBOARD BY DISTANCE COMPACT VIEW (3-ROW RIDER & 2-ROW TOTAL DISTANCE)
         function renderLeaderboardDistTable(leaderboardPageData) {
             const tbody = document.getElementById('leaderboardDistBody');
 
@@ -993,7 +993,7 @@
             }).join('');
         }
 
-        // TAB 3: LEADERBOARD BY FINISH TIME COMPACT VIEW (UPDATED LAYOUT: 2-ROW RIDER)
+        // TAB 3: LEADERBOARD BY FINISH TIME COMPACT VIEW (2-ROW RIDER)
         function renderLeaderboardTimeTable(leaderboardPageData) {
             const tbody = document.getElementById('leaderboardTimeBody');
 
