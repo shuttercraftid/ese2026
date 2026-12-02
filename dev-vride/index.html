@@ -802,7 +802,7 @@
             updateLeaderboardPaginationControls(totalItems > 0 ? startIndex + 1 : 0, endIndex, totalItems, totalPages);
         }
 
-        // TAB 1: MAIN LEADERBOARD COMPACT VIEW
+        // TAB 1: MAIN LEADERBOARD COMPACT VIEW (3-ROW RIDER & 3-ROW DISTANCE)
         function renderLeaderboardTable(leaderboardPageData) {
             const tbody = document.getElementById('leaderboardBody');
 
@@ -822,56 +822,70 @@
                 const rawFinishTs = getAthleteFinishTimestamp(rider);
                 const formattedFinishTime = formatDateTime(rawFinishTs);
 
+                // Row 1: Rider Name (Single full line)
                 const athleteNameHtml = stravaId
-                    ? `<a href="https://www.strava.com/athletes/${stravaId}" target="_blank" rel="noopener noreferrer" class="interactive-link font-bold">
+                    ? `<a href="https://www.strava.com/athletes/${stravaId}" target="_blank" rel="noopener noreferrer" class="interactive-link font-bold whitespace-nowrap">
                         ${rider.athlete_name}
                        </a>`
-                    : `<span class="font-bold text-navy">${rider.athlete_name}</span>`;
+                    : `<span class="font-bold text-navy whitespace-nowrap">${rider.athlete_name}</span>`;
 
-                const statusBadgeHtml = isFinisher
-                    ? `<span class="text-[9px] bg-emerald-50 text-fresh border border-emerald-200 font-bold px-1.5 py-0.5 rounded">FINISHER</span>`
-                    : `<span class="text-[9px] bg-slate-100 text-slate-500 border border-slate-200 font-medium px-1.5 py-0.5 rounded">IN PROGRESS</span>`;
+                // Row 2: Status Text (No border box)
+                const statusTextHtml = isFinisher
+                    ? `<span class="text-[10px] text-fresh font-bold">FINISHER</span>`
+                    : `<span class="text-[10px] text-slate-400 font-medium">IN PROGRESS</span>`;
 
+                // Row 3: Finish Time Date with Clock Icon (no "Finish Time:" text prefix)
+                const finishTimeTextHtml = isFinisher && formattedFinishTime !== '-'
+                    ? `<span class="text-[10px] font-mono text-fresh font-semibold flex items-center gap-1">
+                        <i class="fa-regular fa-clock text-[9px]"></i> ${formattedFinishTime}
+                       </span>`
+                    : `<span class="text-[10px] font-mono text-slate-400 flex items-center gap-1">
+                        <i class="fa-regular fa-clock text-[9px]"></i> -
+                       </span>`;
+
+                // Distance Column Row 3: Rides/Activity count
                 const totalRunsHtml = `<span class="text-[10px] text-slate-400 font-medium flex items-center gap-1">
                     <i class="fa-solid fa-person-biking text-[9px] text-smartblue"></i> ${totalRuns} ${totalRuns === 1 ? 'Ride' : 'Rides'}
                 </span>`;
 
-                const finishTimeLineHtml = isFinisher && formattedFinishTime !== '-'
-                    ? `<div class="flex items-center justify-between text-[10px] font-mono text-fresh font-semibold mt-0.5">
-                        <span>Finish Time:</span>
-                        <span>${formattedFinishTime}</span>
-                       </div>`
-                    : `<div class="flex items-center justify-between text-[10px] font-mono text-slate-400 mt-0.5">
-                        <span>Finish Time:</span>
-                        <span>-</span>
-                       </div>`;
-
                 return `
                     <tr class="hover:bg-slate-50/80 transition-colors">
-                        <td class="py-2 px-3 font-bold ${rank <= 3 ? 'text-smartblue' : 'text-slate-600'} text-center text-xs">
+                        <td class="py-2 px-3 font-bold ${rank <= 3 ? 'text-smartblue' : 'text-slate-600'} text-center text-xs align-top pt-2.5">
                             ${rank <= 3 ? `#${rank}` : rank}
                         </td>
+                        <!-- COLUMN 1: RIDER (3 ROWS) -->
                         <td class="py-2 px-3">
-                            <div class="flex items-center space-x-2">
-                                <div class="flex flex-col">
-                                    <div class="flex items-center gap-2">
-                                        ${athleteNameHtml}
-                                        ${statusBadgeHtml}
-                                    </div>
-                                    <div class="mt-0.5">${totalRunsHtml}</div>
+                            <div class="flex flex-col space-y-0.5">
+                                <!-- Row 1: Rider Name -->
+                                <div class="text-xs">
+                                    ${athleteNameHtml}
+                                </div>
+                                <!-- Row 2: Progress Status Text -->
+                                <div>
+                                    ${statusTextHtml}
+                                </div>
+                                <!-- Row 3: Finish Time Date with Clock Icon -->
+                                <div>
+                                    ${finishTimeTextHtml}
                                 </div>
                             </div>
                         </td>
+                        <!-- COLUMN 2: DISTANCE PROGRESS (3 ROWS) -->
                         <td class="py-2 px-3 min-w-[180px]">
-                            <div class="flex flex-col space-y-0.5">
+                            <div class="flex flex-col space-y-1">
+                                <!-- Row 1: Status Distance Progress -->
                                 <div class="flex items-center justify-between text-xs font-mono">
                                     <span class="font-extrabold text-navy"><span class="distance-num-anim" data-target="${distance}">0.00</span> / <span class="text-slate-400 font-normal text-[11px]">${formatDistanceKm(TARGET_GOAL_KM)} km</span></span>
                                     <span class="text-[10px] distance-pct-anim font-bold ${isFinisher ? 'text-fresh' : 'text-slate-500'}" data-target-pct="${progressPctNum}">0.0%</span>
                                 </div>
+                                <!-- Row 2: Progress Bar -->
                                 <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
                                     <div class="h-full ${isFinisher ? 'bg-emerald-500' : 'bg-smartblue'} progress-bar-fluid" style="width: 0%; transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);" data-progress="${progressPct}%"></div>
                                 </div>
-                                ${finishTimeLineHtml}
+                                <!-- Row 3: Rides/Activity Count -->
+                                <div class="flex items-center justify-start">
+                                    ${totalRunsHtml}
+                                </div>
                             </div>
                         </td>
                     </tr>
@@ -897,7 +911,7 @@
             }, 40);
         }
 
-        // TAB 2: LEADERBOARD BY DISTANCE COMPACT VIEW
+        // TAB 2: LEADERBOARD BY DISTANCE COMPACT VIEW (UPDATED LAYOUT: 3-ROW RIDER & 2-ROW TOTAL DISTANCE)
         function renderLeaderboardDistTable(leaderboardPageData) {
             const tbody = document.getElementById('leaderboardDistBody');
 
@@ -912,30 +926,66 @@
                 const distance = parseFloat(rider.total_distance_km) || 0;
                 const stravaId = rider.strava_id || rider.athlete_id || '';
                 const totalRuns = rider.total_activities || rider.activities || 1;
+                const rawFinishTs = getAthleteFinishTimestamp(rider);
+                const formattedFinishTime = formatDateTime(rawFinishTs);
 
+                // Rider Column - Row 1: Rider Name (Single full line)
                 const athleteNameHtml = stravaId
-                    ? `<a href="https://www.strava.com/athletes/${stravaId}" target="_blank" rel="noopener noreferrer" class="interactive-link font-bold">
+                    ? `<a href="https://www.strava.com/athletes/${stravaId}" target="_blank" rel="noopener noreferrer" class="interactive-link font-bold whitespace-nowrap">
                         ${rider.athlete_name}
                        </a>`
-                    : `<span class="font-bold text-navy">${rider.athlete_name}</span>`;
+                    : `<span class="font-bold text-navy whitespace-nowrap">${rider.athlete_name}</span>`;
 
-                const statusBadgeHtml = isFinisher
-                    ? `<span class="text-[9px] bg-emerald-50 text-fresh border border-emerald-200 font-bold px-1.5 py-0.5 rounded">FINISHER</span>`
-                    : `<span class="text-[9px] bg-slate-100 text-slate-500 border border-slate-200 font-medium px-1.5 py-0.5 rounded">IN PROGRESS</span>`;
+                // Rider Column - Row 2: Progress Status Text (No border box)
+                const statusTextHtml = isFinisher
+                    ? `<span class="text-[10px] text-fresh font-bold">FINISHER</span>`
+                    : `<span class="text-[10px] text-slate-400 font-medium">IN PROGRESS</span>`;
+
+                // Rider Column - Row 3: Finish Time Date with Clock Icon (no "Finish Time:" text prefix)
+                const finishTimeTextHtml = isFinisher && formattedFinishTime !== '-'
+                    ? `<span class="text-[10px] font-mono text-fresh font-semibold flex items-center gap-1">
+                        <i class="fa-regular fa-clock text-[9px]"></i> ${formattedFinishTime}
+                       </span>`
+                    : `<span class="text-[10px] font-mono text-slate-400 flex items-center gap-1">
+                        <i class="fa-regular fa-clock text-[9px]"></i> -
+                       </span>`;
+
+                // Total Distance Column - Row 2: Rides/Activity count
+                const totalRunsHtml = `<span class="text-[10px] text-slate-400 font-medium flex items-center gap-1">
+                    <i class="fa-solid fa-person-biking text-[9px] text-smartblue"></i> ${totalRuns} ${totalRuns === 1 ? 'Ride' : 'Rides'}
+                </span>`;
 
                 return `
                     <tr class="hover:bg-slate-50/80 transition-colors">
-                        <td class="py-2 px-3 font-bold text-slate-600 text-center text-xs">${rank}</td>
+                        <td class="py-2 px-3 font-bold text-slate-600 text-center text-xs align-top pt-2.5">${rank}</td>
+                        <!-- COLUMN 1: RIDER (3 ROWS) -->
                         <td class="py-2 px-3">
-                            <div class="flex items-center gap-2">
-                                ${athleteNameHtml}
-                                ${statusBadgeHtml}
+                            <div class="flex flex-col space-y-0.5">
+                                <!-- Row 1: Rider Name -->
+                                <div class="text-xs">
+                                    ${athleteNameHtml}
+                                </div>
+                                <!-- Row 2: Progress Status Text -->
+                                <div>
+                                    ${statusTextHtml}
+                                </div>
+                                <!-- Row 3: Finish Time Date with Clock Icon -->
+                                <div>
+                                    ${finishTimeTextHtml}
+                                </div>
                             </div>
                         </td>
-                        <td class="py-2 px-3">
-                            <div class="flex items-center space-x-3">
-                                <span class="font-bold text-navy font-mono text-xs">${formatDistanceKm(distance)} km</span>
-                                <span class="text-[10px] text-slate-400 font-medium">${totalRuns} ${totalRuns === 1 ? 'ride' : 'rides'}</span>
+                        <!-- COLUMN 2: TOTAL DISTANCE (2 ROWS) -->
+                        <td class="py-2 px-3 align-top pt-2.5">
+                            <div class="flex flex-col space-y-0.5">
+                                <!-- Row 1: Total Distance -->
+                                <div class="font-bold text-navy font-mono text-xs">
+                                    ${formatDistanceKm(distance)} km
+                                </div>
+                                <!-- Row 2: Rides/Activity Count -->
+                                <div>
+                                    ${totalRunsHtml}
+                                </div>
                             </div>
                         </td>
                     </tr>
@@ -943,7 +993,7 @@
             }).join('');
         }
 
-        // TAB 3: LEADERBOARD BY FINISH TIME COMPACT VIEW
+        // TAB 3: LEADERBOARD BY FINISH TIME COMPACT VIEW (UPDATED LAYOUT: 2-ROW RIDER)
         function renderLeaderboardTimeTable(leaderboardPageData) {
             const tbody = document.getElementById('leaderboardTimeBody');
 
@@ -959,26 +1009,36 @@
                 const rawFinishTs = getAthleteFinishTimestamp(rider);
                 const formattedFinishTime = formatDateTime(rawFinishTs);
 
+                // Rider Column - Row 1: Rider Name (Single full line)
                 const athleteNameHtml = stravaId
-                    ? `<a href="https://www.strava.com/athletes/${stravaId}" target="_blank" rel="noopener noreferrer" class="interactive-link font-bold">
+                    ? `<a href="https://www.strava.com/athletes/${stravaId}" target="_blank" rel="noopener noreferrer" class="interactive-link font-bold whitespace-nowrap">
                         ${rider.athlete_name}
                        </a>`
-                    : `<span class="font-bold text-navy">${rider.athlete_name}</span>`;
+                    : `<span class="font-bold text-navy whitespace-nowrap">${rider.athlete_name}</span>`;
 
-                const statusBadgeHtml = isFinisher
-                    ? `<span class="text-[9px] bg-emerald-50 text-fresh border border-emerald-200 font-bold px-1.5 py-0.5 rounded">FINISHER</span>`
-                    : `<span class="text-[9px] bg-slate-100 text-slate-500 border border-slate-200 font-medium px-1.5 py-0.5 rounded">IN PROGRESS</span>`;
+                // Rider Column - Row 2: Progress Status Text (No border box)
+                const statusTextHtml = isFinisher
+                    ? `<span class="text-[10px] text-fresh font-bold">FINISHER</span>`
+                    : `<span class="text-[10px] text-slate-400 font-medium">IN PROGRESS</span>`;
 
                 return `
                     <tr class="hover:bg-slate-50/80 transition-colors">
-                        <td class="py-2 px-3 font-bold text-slate-600 text-center text-xs">${rank}</td>
+                        <td class="py-2 px-3 font-bold text-slate-600 text-center text-xs align-top pt-2.5">${rank}</td>
+                        <!-- COLUMN 1: RIDER (2 ROWS) -->
                         <td class="py-2 px-3">
-                            <div class="flex items-center gap-2">
-                                ${athleteNameHtml}
-                                ${statusBadgeHtml}
+                            <div class="flex flex-col space-y-0.5">
+                                <!-- Row 1: Rider Name -->
+                                <div class="text-xs">
+                                    ${athleteNameHtml}
+                                </div>
+                                <!-- Row 2: Progress Status Text -->
+                                <div>
+                                    ${statusTextHtml}
+                                </div>
                             </div>
                         </td>
-                        <td class="py-2 px-3">
+                        <!-- COLUMN 2: FINISH TIME -->
+                        <td class="py-2 px-3 align-top pt-2.5">
                             <span class="font-mono text-xs ${isFinisher ? 'text-fresh font-bold' : 'text-slate-400'}">${formattedFinishTime}</span>
                         </td>
                     </tr>
