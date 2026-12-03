@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVS2026 LEADERBOARD - Emerging Virtual Sport 2026</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            DEFAULT: '#0B132B',
+                            dark: '#070C1E',
+                            light: '#1E293B',
+                            muted: '#334155'
+                        },
+                        smartblue: {
+                            DEFAULT: '#2563EB',
+                            hover: '#1D4ED8',
+                            active: '#1E40AF',
+                            light: '#EFF6FF',
+                            border: '#BFDBFE'
+                        },
+                        fresh: {
+                            DEFAULT: '#059669',
+                            hover: '#047857',
+                            light: '#ECFDF5',
+                            border: '#A7F3D0'
+                        },
+                        chartreuse: {
+                            DEFAULT: '#CCFF00',
+                            hover: '#B5E600'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+            color: #0F172A;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2563EB;
+        }
+        
+        /* Podium Card & Hover Dynamic Effects */
+        .podium-card {
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .podium-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Hover & Click Link Interactive Utility */
+        .interactive-link {
+            color: #1E293B;
+            transition: color 0.15s ease, text-decoration-color 0.15s ease;
+        }
+        .interactive-link:hover {
+            color: #2563EB;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        .interactive-link:active {
+            color: #0B132B;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.15); }
+        }
+        .animate-pulse-glow {
+            animation: pulse-glow 2s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-blue-100 selection:text-smartblue">
+
+    <!-- TOP HEADER / NAV BAR -->
+    <header class="bg-smartblue border-b border-blue-700 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-2.5">
+                <i class="fa-solid fa-trophy text-chartreuse text-base sm:text-lg"></i>
+                <h1 class="font-extrabold text-base sm:text-lg tracking-tight text-white flex items-center gap-1.5">
+                    EVS2026 <span class="text-chartreuse">LEADERBOARD</span>
+                </h1>                    
+            </div>
+
+            <!-- Header Right Controls: Live Badge & Sync Button -->
+            <div class="flex items-center space-x-3">
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-700/60 border border-blue-400/40 text-emerald-300 text-[11px] font-semibold tracking-wide">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse-glow"></span>
+                    LIVE
+                </div>
+                <button onclick="fetchLiveBackendData(true)" title="Refresh Sync Data" class="text-white/80 hover:text-chartreuse active:text-white text-xs font-semibold p-1.5 transition-colors flex items-center justify-center rounded-lg hover:bg-blue-700/60">
+                    <i class="fa-solid fa-rotate text-xs"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- SPORT SELECTION SUB-NAV TAB BAR -->
+        <div class="bg-navy/95 border-t border-blue-600/50 backdrop-blur-md">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-center sm:justify-start space-x-2 py-2">
+                <!-- Walk Tab Button -->
+                <button id="sportTabWalk" onclick="switchSportCategory('walk')" class="px-4 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 text-white bg-smartblue shadow-sm">
+                    <i class="fa-solid fa-person-walking text-chartreuse text-sm"></i>
+                    <span>WALK</span>
+                    
+                </button>
+                <!-- Run Tab Button -->
+                <button id="sportTabRun" onclick="switchSportCategory('run')" class="px-4 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-person-running text-sm"></i>
+                    <span>RUN</span>
+                    
+                </button>
+                <!-- Ride Tab Button -->
+                <button id="sportTabRide" onclick="switchSportCategory('ride')" class="px-4 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-person-biking text-sm"></i>
+                    <span>RIDE</span>
+                    
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex-grow w-full space-y-5">
+
+        <!-- EVENT OVERVIEW SECTION -->
+        <section class="space-y-2.5">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-base font-bold text-navy flex items-center gap-2 tracking-tight">
+                        <i class="fa-solid fa-chart-pie text-smartblue text-xs"></i> EVENT OVERVIEW
+                    </h2>
+                    <p id="overviewSubtext" class="text-[11px] text-slate-500 font-medium">Cumulative walking performance metrics and live targets</p>
+                </div>
+            </div>
+
+            <!-- EVENT OVERVIEW STATS CARDS -->
+            <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 w-full">
+                <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs text-center">
+                    <span class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Target Goal</span>
+                    <div id="statTargetGoal" class="text-xl font-extrabold text-smartblue mt-0.5 font-mono">0.00 <span class="text-xs font-normal text-slate-400">km</span></div>
+                    <span class="text-[10px] text-slate-400 font-medium">Event Target</span>
+                </div>
+                <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs text-center">
+                    <span class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Participants</span>
+                    <div id="statTotalRiders" class="text-xl font-extrabold text-navy mt-0.5 font-mono">0</div>
+                    <span id="labelActiveAthletes" class="text-[10px] text-slate-400 font-medium">Active Walkers</span>
+                </div>
+                <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs text-center">
+                    <span class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Total Distance</span>
+                    <div id="statTotalDistance" class="text-xl font-extrabold text-navy mt-0.5 font-mono">0.00 <span class="text-xs font-normal text-slate-400">km</span></div>
+                    <span class="text-[10px] text-slate-400 font-medium">Combined Logs</span>
+                </div>
+                <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs text-center">
+                    <span class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Finishers</span>
+                    <div id="statFinishersCount" class="text-xl font-extrabold text-fresh mt-0.5 font-mono">0</div>
+                    <span class="text-[10px] text-slate-400 font-medium">Target Completed</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- PODIUM FINISHER TRACKER -->
+        <section class="space-y-2.5">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-base font-bold text-navy flex items-center gap-2 tracking-tight">
+                        <i class="fa-solid fa-trophy text-amber-500 text-xs"></i> PODIUM FINISHERS
+                    </h2>
+                    <p id="podiumSubtext" class="text-[11px] text-slate-500">Top 3 walkers based on total distance and finish timestamp</p>
+                </div>
+                <div id="syncStatusTag" class="text-[11px] text-slate-400 hidden sm:block font-mono">
+                    Updated: Just now
+                </div>
+            </div>
+
+            <!-- 3 Podium Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5" id="podiumContainer">
+                <!-- JavaScript dynamically populates podium cards -->
+            </div>
+        </section>
+
+        <!-- LEADERBOARD STREAM SECTION HEADER -->
+        <section class="space-y-2.5">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-base font-bold text-navy flex items-center gap-2 tracking-tight">
+                        <i class="fa-solid fa-list-ol text-smartblue text-xs"></i> LEADERBOARD STREAM
+                    </h2>
+                    <p class="text-[11px] text-slate-500">Live participant standings and accumulated metrics</p>
+                </div>
+            </div>
+
+            <!-- MAIN CONTAINER FOR TABS & COMPACT TABLES -->
+            <div class="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
+                <!-- Navigation Header for Tabs & Search -->
+                <div class="px-4 py-2.5 border-b border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2.5 bg-slate-50/50">
+                    <div class="flex space-x-4 border-b sm:border-b-0 border-slate-200 w-full sm:w-auto pb-2 sm:pb-0">
+                        <!-- Tab 1: Main -->
+                        <button id="tabBtnLeaderboard" onclick="switchTab('leaderboard')" class="text-xs font-bold text-smartblue border-b-2 border-smartblue pb-1 transition-colors flex items-center gap-1.5">
+                            <i class="fa-solid fa-flag-checkered text-[11px]"></i> Main 
+                        </button>
+                        <!-- Tab 2: by Distance -->
+                        <button id="tabBtnLeaderboardDist" onclick="switchTab('distance')" class="text-xs font-semibold text-slate-500 hover:text-smartblue active:text-navy pb-1 transition-colors flex items-center gap-1.5">
+                            <i class="fa-solid fa-route text-[11px]"></i> By Distance
+                        </button>
+                        <!-- Tab 3: by Finish Time -->
+                        <button id="tabBtnLeaderboardTime" onclick="switchTab('finishtime')" class="text-xs font-semibold text-slate-500 hover:text-smartblue active:text-navy pb-1 transition-colors flex items-center gap-1.5">
+                            <i class="fa-regular fa-clock text-[11px]"></i> By Finish Time
+                        </button>
+                    </div>
+
+                    <div class="flex items-center space-x-2 w-full sm:w-auto">
+                        <div class="relative w-full sm:w-52">
+                            <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-[11px]"></i>
+                            <input type="text" id="searchInput" onkeyup="filterLeaderboardData(true)" placeholder="Search athlete..." class="w-full pl-7 pr-3 py-1 bg-white border border-slate-200 rounded-lg text-xs text-navy placeholder:text-slate-400 focus:outline-none focus:border-smartblue transition-colors">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 1: MAIN LEADERBOARD COMPACT TABLE -->
+                <div id="leaderboardTab" class="block overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-500 text-[10px] font-semibold uppercase tracking-wider border-b border-slate-200">
+                                <th class="py-2 px-3 w-12 text-center">Rank</th>
+                                <th id="thAthleteHeader" class="py-2 px-3">Athlete</th>
+                                <th class="py-2 px-3">Distance Progress</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboardBody" class="divide-y divide-slate-100 text-xs">
+                            <!-- Main Rows rendered via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- TAB 2: LEADERBOARD BY DISTANCE COMPACT TABLE -->
+                <div id="leaderboardDistTab" class="hidden overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-500 text-[10px] font-semibold uppercase tracking-wider border-b border-slate-200">
+                                <th class="py-2 px-3 w-12 text-center">Rank</th>
+                                <th id="thAthleteHeaderDist" class="py-2 px-3">Athlete</th>
+                                <th class="py-2 px-3">Total Distance</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboardDistBody" class="divide-y divide-slate-100 text-xs">
+                            <!-- Distance Rows rendered via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- TAB 3: LEADERBOARD BY FINISH TIME COMPACT TABLE -->
+                <div id="leaderboardTimeTab" class="hidden overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-500 text-[10px] font-semibold uppercase tracking-wider border-b border-slate-200">
+                                <th class="py-2 px-3 w-12 text-center">Rank</th>
+                                <th id="thAthleteHeaderTime" class="py-2 px-3">Athlete</th>
+                                <th class="py-2 px-3">Finish Time</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboardTimeBody" class="divide-y divide-slate-100 text-xs">
+                            <!-- Finish Time Rows rendered via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- LEADERBOARD PAGINATION FOOTER -->
+                <div class="px-4 py-2 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500 bg-slate-50/30">
+                    <div id="leaderboardPaginationInfo" class="text-[11px]">
+                        Showing 0 to 0 of 0 entries
+                    </div>
+                    <div class="flex items-center space-x-2" id="leaderboardPaginationControls">
+                        <button id="btnPrevLeaderboardPage" onclick="changeLeaderboardPage(-1)" disabled class="px-2 py-0.5 rounded text-slate-500 hover:text-smartblue active:text-navy disabled:opacity-30 disabled:hover:text-slate-500 font-semibold transition-colors flex items-center gap-1 text-[11px]">
+                            <i class="fa-solid fa-chevron-left text-[8px]"></i> Prev
+                        </button>
+                        <div id="leaderboardPageNumbers" class="flex items-center space-x-1.5 font-mono text-xs">
+                            <!-- Page numbers -->
+                        </div>
+                        <button id="btnNextLeaderboardPage" onclick="changeLeaderboardPage(1)" disabled class="px-2 py-0.5 rounded text-slate-500 hover:text-smartblue active:text-navy disabled:opacity-30 disabled:hover:text-slate-500 font-semibold transition-colors flex items-center gap-1 text-[11px]">
+                            Next <i class="fa-solid fa-chevron-right text-[8px]"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACTIVITY STREAM SECTION -->
+        <section class="space-y-2.5">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-base font-bold text-navy flex items-center gap-2 tracking-tight">
+                        <i class="fa-solid fa-clock-rotate-left text-smartblue text-xs"></i> ACTIVITY STREAM
+                    </h2>
+                    <p id="activityStreamSubtext" class="text-[11px] text-slate-500">Live sync activity feed across active walkers</p>
+                </div>
+            </div>
+
+            <!-- ACTIVITY STREAM BOX CONTAINER WITH SEARCH & PAGINATION -->
+            <div class="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
+                <!-- Activity Header Controls -->
+                <div class="px-4 py-2.5 border-b border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2.5 bg-slate-50/50">
+                    <div class="text-xs font-bold text-navy flex items-center gap-1.5">
+                        <i class="fa-solid fa-list-check text-smartblue text-[11px]"></i> Recent Activity Logs
+                    </div>
+                    <div class="flex items-center space-x-2 w-full sm:w-auto">
+                        <div class="relative w-full sm:w-52">
+                            <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-[11px]"></i>
+                            <input type="text" id="activitySearchInput" onkeyup="filterActivityData()" placeholder="Search activity..." class="w-full pl-7 pr-3 py-1 bg-white border border-slate-200 rounded-lg text-xs text-navy placeholder:text-slate-400 focus:outline-none focus:border-smartblue transition-colors">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COMPACT ACTIVITY STREAM TABLE -->
+                <div id="activityLogTab" class="block overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-500 text-[10px] font-semibold uppercase tracking-wider border-b border-slate-200">
+                                <th class="py-2 px-3">Athlete Name</th>
+                                <th class="py-2 px-3">Distance</th>
+                                <th id="thActivitySpeedPaceHeader" class="py-2 px-3">Avg Pace</th>
+                                <th class="py-2 px-3">Elevation</th>
+                                <th class="py-2 px-3">Moving Time</th>
+                                <th class="py-2 px-3 text-right">Sync Timestamp</th>
+                            </tr>
+                        </thead>
+                        <tbody id="activityLogBody" class="divide-y divide-slate-100 text-xs">
+                            <!-- Activity Feed Rows rendered via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- PAGINATION CONTROLS FOOTER -->
+                <div class="px-4 py-2 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500 bg-slate-50/30">
+                    <div id="activityPaginationInfo" class="text-[11px]">
+                        Showing 0 to 0 of 0 entries
+                    </div>
+                    <div class="flex items-center space-x-2" id="activityPaginationControls">
+                        <button id="btnPrevActivityPage" onclick="changeActivityPage(-1)" disabled class="px-2 py-0.5 rounded text-slate-500 hover:text-smartblue active:text-navy disabled:opacity-30 disabled:hover:text-slate-500 font-semibold transition-colors flex items-center gap-1 text-[11px]">
+                            <i class="fa-solid fa-chevron-left text-[8px]"></i> Prev
+                        </button>
+                        <div id="activityPageNumbers" class="flex items-center space-x-1.5 font-mono text-xs">
+                            <!-- Page numbers -->
+                        </div>
+                        <button id="btnNextActivityPage" onclick="changeActivityPage(1)" disabled class="px-2 py-0.5 rounded text-slate-500 hover:text-smartblue active:text-navy disabled:opacity-30 disabled:hover:text-slate-500 font-semibold transition-colors flex items-center gap-1 text-[11px]">
+                            Next <i class="fa-solid fa-chevron-right text-[8px]"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+            <div class="flex items-center space-x-2">
+                <i class="fa-brands fa-strava text-orange-500 text-sm"></i>
+                <span>Powered by Strava & Google Cloud Platform</span>
+            </div>
+            <div>
+                © 2026 Emerging Virtual Sport Event. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-navy text-white text-xs font-medium px-3.5 py-2 rounded-xl shadow-lg flex items-center space-x-2 translate-y-24 opacity-0 transition-all duration-300 z-50 border border-slate-700">
+        <i class="fa-solid fa-circle-check text-emerald-400 text-xs"></i>
+        <span id="toastMessage">Data updated successfully</span>
+    </div>
+
+    <!-- JAVASCRIPT APPLICATION LOGIC -->
+    <script>
+        // SPORT CONFIGURATIONS & ENDPOINTS
+        const SPORT_CONFIGS = {
+            walk: {
+                name: 'WALK',
+                label: 'Walker',
+                pluralLabel: 'Walkers',
+                activitySingular: 'Walk',
+                activityPlural: 'Walks',
+                icon: 'fa-person-walking',
+                targetKm: 21.00,
+                webAppUrl: 'https://script.google.com/macros/s/AKfycbzuvngTuxvyzYylkZb4dOAcoWKJ6gyMvoQ1oBujFAa9CI5iHTWDIazQWUZnyfsyy7NFWQ/exec',
+                metricType: 'pace',
+                sampleLeaderboard: [
+                    { rank: 1, athlete_name: 'Marcus Vance', strava_id: '12345678', total_distance_km: 26.50, total_elev_gain_m: 120, total_moving_time: '04:15:00', total_activities: 4, avg_pace_min_km: '09:37', progress: '100%', finisher_status: 'FINISHED', finish_timestamp: '2026-11-18T14:30:00.000Z' },
+                    { rank: 2, athlete_name: 'Elena Rostova', strava_id: '87654321', total_distance_km: 21.80, total_elev_gain_m: 95, total_moving_time: '03:45:15', total_activities: 3, avg_pace_min_km: '10:20', progress: '100%', finisher_status: 'FINISHED', finish_timestamp: '2026-11-19T09:15:00.000Z' },
+                    { rank: 3, athlete_name: 'Julian Thorne', strava_id: '45678912', total_distance_km: 15.40, total_elev_gain_m: 60, total_moving_time: '02:46:00', total_activities: 2, avg_pace_min_km: '10:46', progress: '73.3%', finisher_status: 'IN PROGRESS' }
+                ],
+                sampleLogs: [
+                    { athlete_name: 'Elena Rostova', strava_id: '87654321', distance_km: 7.50, elevation_m: 35, moving_time: '01:16:10', avg_pace_min_km: '10:09', type: 'Walk', sync_timestamp: '2026-11-18T10:00:00.000Z' },
+                    { athlete_name: 'Marcus Vance', strava_id: '12345678', distance_km: 8.20, elevation_m: 45, moving_time: '01:18:00', avg_pace_min_km: '09:30', type: 'Walk', sync_timestamp: '2026-11-18T09:30:00.000Z' },
+                    { athlete_name: 'Julian Thorne', strava_id: '45678912', distance_km: 6.80, elevation_m: 25, moving_time: '01:12:00', avg_pace_min_km: '10:35', type: 'Walk', sync_timestamp: '2026-11-17T16:45:00.000Z' }
+                ]
+            },
+            run: {
+                name: 'RUN',
+                label: 'Runner',
+                pluralLabel: 'Runners',
+                activitySingular: 'Run',
+                activityPlural: 'Runs',
+                icon: 'fa-person-running',
+                targetKm: 42.00,
+                webAppUrl: 'https://script.google.com/macros/s/AKfycbwOBQ2L_yAQ34_LdSm6DrSqtEfVBQ_MdgO07MmayjDwZzYzajMYQRM1kVZHwWIPgc4K-Q/exec',
+                metricType: 'pace',
+                sampleLeaderboard: [
+                    { rank: 1, athlete_name: 'Marcus Vance', strava_id: '12345678', total_distance_km: 52.50, total_elev_gain_m: 350, total_moving_time: '04:15:00', total_activities: 5, avg_pace_min_km: '04:51', progress: '100%', finisher_status: 'FINISHED', finish_timestamp: '2026-11-18T14:30:00.000Z' },
+                    { rank: 2, athlete_name: 'Elena Rostova', strava_id: '87654321', total_distance_km: 44.20, total_elev_gain_m: 220, total_moving_time: '03:52:15', total_activities: 4, avg_pace_min_km: '05:15', progress: '100%', finisher_status: 'FINISHED', finish_timestamp: '2026-11-19T09:15:00.000Z' },
+                    { rank: 3, athlete_name: 'Julian Thorne', strava_id: '45678912', total_distance_km: 31.80, total_elev_gain_m: 180, total_moving_time: '02:56:00', total_activities: 3, avg_pace_min_km: '05:32', progress: '75.7%', finisher_status: 'IN PROGRESS' }
+                ],
+                sampleLogs: [
+                    { athlete_name: 'Elena Rostova', strava_id: '87654321', distance_km: 12.50, elevation_m: 65, moving_time: '01:04:10', avg_pace_min_km: '05:08', type: 'Run', sync_timestamp: '2026-11-18T10:00:00.000Z' },
+                    { athlete_name: 'Marcus Vance', strava_id: '12345678', distance_km: 15.00, elevation_m: 110, moving_time: '01:12:00', avg_pace_min_km: '04:48', type: 'Run', sync_timestamp: '2026-11-18T09:30:00.000Z' },
+                    { athlete_name: 'Julian Thorne', strava_id: '45678912', distance_km: 10.20, elevation_m: 45, moving_time: '00:56:00', avg_pace_min_km: '05:29', type: 'Run', sync_timestamp: '2026-11-17T16:45:00.000Z' }
+                ]
+            },
+            ride: {
+                name: 'RIDE',
+                label: 'Rider',
+                pluralLabel: 'Cyclists',
+                activitySingular: 'Ride',
+                activityPlural: 'Rides',
+                icon: 'fa-person-biking',
+                targetKm: 65.00,
+                webAppUrl: 'https://script.google.com/macros/s/AKfycbwQ0djKaHy-Rglzro3fLfWCqadr2XlU9ssduus7b0WLOfjE-pA_rvEWv4JkVC4SgfkY/exec',
+                metricType: 'speed',
+                sampleLeaderboard: [
+                    { rank: 1, athlete_name: 'Marcus Vance', strava_id: '12345678', total_distance_km: 112.50, total_elev_gain_m: 850, total_moving_time: '03:45:00', total_activities: 4, avg_speed_km_h: '30.0', progress: '100%', finisher_status: 'FINISHED', finish_timestamp: '2026-11-18T14:30:00.000Z' },
+                    { rank: 2, athlete_name: 'Elena Rostova', strava_id: '87654321', total_distance_km: 104.20, total_elev_gain_m: 620, total_moving_time: '03:52:15', total_activities: 3, avg_speed_km_h: '26.9', progress: '100%', finisher_status: 'FINISHED', finish_timestamp: '2026-11-19T09:15:00.000Z' },
+                    { rank: 3, athlete_name: 'Julian Thorne', strava_id: '45678912', total_distance_km: 74.80, total_elev_gain_m: 480, total_moving_time: '02:46:00', total_activities: 2, avg_speed_km_h: '27.0', progress: '74.8%', finisher_status: 'IN PROGRESS' }
+                ],
+                sampleLogs: [
+                    { athlete_name: 'Elena Rostova', strava_id: '87654321', distance_km: 42.50, elevation_m: 265, moving_time: '01:32:10', avg_speed_km_h: '27.7', type: 'Ride', sync_timestamp: '2026-11-18T10:00:00.000Z' },
+                    { athlete_name: 'Marcus Vance', strava_id: '12345678', distance_km: 55.00, elevation_m: 410, moving_time: '01:48:00', avg_speed_km_h: '30.5', type: 'Ride', sync_timestamp: '2026-11-18T09:30:00.000Z' },
+                    { athlete_name: 'Julian Thorne', strava_id: '45678912', distance_km: 38.20, elevation_m: 245, moving_time: '01:25:00', avg_speed_km_h: '26.9', type: 'Ride', sync_timestamp: '2026-11-17T16:45:00.000Z' }
+                ]
+            }
+        };
+
+        // GLOBAL APPLICATION STATE
+        let activeSport = 'walk'; // Default active category
+        const AUTO_REFRESH_INTERVAL_MS = 300000; // 5 Minutes
+        let autoRefreshTimer = null;
+        let finisherLogGlobal = [];
+
+        // LEADERBOARD STREAM GLOBAL STATE (SEARCH & 10-ITEM PAGINATION)
+        let globalLeaderboardRaw = [];
+        let currentActiveTab = 'leaderboard'; // 'leaderboard', 'distance', 'finishtime'
+        let currentLeaderboardPage = 1;
+        const LEADERBOARD_ITEMS_PER_PAGE = 10;
+        let processedTabDataset = [];
+
+        // ACTIVITY STREAM GLOBAL STATE (SEARCH & 10-ITEM PAGINATION)
+        let globalActivityLogs = [];
+        let filteredActivityLogs = [];
+        let currentActivityPage = 1;
+        const ACTIVITY_ITEMS_PER_PAGE = 10;
+
+        // HELPER FUNCTION: FORMAT DISTANCE SAFELY TO 2 DECIMAL PLACES
+        function formatDistanceKm(val) {
+            const num = parseFloat(val);
+            return isNaN(num) ? '0.00' : num.toFixed(2);
+        }
+
+        // ANIMATE COUNTER FOR OVERVIEW STATS CARDS
+        function animateCounter(element, start, end, duration, decimals = 0, suffix = '') {
+            if (!element) return;
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const easeOutProgress = 1 - Math.pow(1 - progress, 2);
+                const currentVal = start + (end - start) * easeOutProgress;
+                
+                const formattedNum = decimals > 0 ? currentVal.toFixed(decimals) : Math.floor(currentVal).toString();
+                element.innerHTML = suffix ? `${formattedNum} ${suffix}` : formattedNum;
+                
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // ANIMATED COUNTER FOR DISTANCE NUMBERS
+        function animateValue(element, start, end, duration) {
+            if (!element) return;
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const easeOutProgress = 1 - Math.pow(1 - progress, 2);
+                const currentVal = start + (end - start) * easeOutProgress;
+                element.innerText = currentVal.toFixed(2);
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // ANIMATED COUNTER FOR PROGRESS PERCENTAGE
+        function animateValuePct(element, start, end, duration) {
+            if (!element) return;
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const easeOutProgress = 1 - Math.pow(1 - progress, 2);
+                const currentVal = start + (end - start) * easeOutProgress;
+                element.innerText = currentVal.toFixed(1) + '%';
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // HELPER FUNCTION: FORMAT DATE & TIME CLEANLY
+        function formatDateTime(timestampStr) {
+            if (!timestampStr || timestampStr === '-' || timestampStr === 'N/A') return '-';
+            try {
+                let cleanStr = timestampStr.toString().trim();
+                if (cleanStr.includes(' ') && !cleanStr.includes('T')) {
+                    cleanStr = cleanStr.replace(' ', 'T');
+                }
+                const d = new Date(cleanStr);
+                if (isNaN(d.getTime())) return timestampStr;
+                const datePart = d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+                const timePart = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                return `${datePart} • ${timePart}`;
+            } catch (e) {
+                return timestampStr;
+            }
+        }
+
+        // HELPER FUNCTION: FORMAT TIME VALUES CLEANLY (HH:mm:ss)
+        function formatTimeValue(rawTime) {
+            if (!rawTime || rawTime === '-') return '-';
+            if (typeof rawTime === 'string' && rawTime.includes('T')) {
+                const dateObj = new Date(rawTime);
+                if (!isNaN(dateObj.getTime())) {
+                    const hrs = String(dateObj.getUTCHours()).padStart(2, '0');
+                    const mins = String(dateObj.getUTCMinutes()).padStart(2, '0');
+                    const secs = String(dateObj.getUTCSeconds()).padStart(2, '0');
+                    return `${hrs}:${mins}:${secs}`;
+                }
+            }
+            return rawTime.toString();
+        }
+
+        // HELPER FUNCTION: GET SPEED OR PACE METRIC DYNAMICALLY
+        function getMetricDisplay(movingTimeStr, distanceKm, rawValue) {
+            const config = SPORT_CONFIGS[activeSport];
+            if (config.metricType === 'speed') {
+                if (rawValue && !isNaN(parseFloat(rawValue))) {
+                    return `${parseFloat(rawValue).toFixed(1)} km/h`;
+                }
+                if (!distanceKm || distanceKm <= 0 || !movingTimeStr || movingTimeStr === '-') return '-';
+                const parts = movingTimeStr.split(':').map(Number);
+                let totalSecs = parts.length === 3 ? parts[0] * 3600 + parts[1] * 60 + parts[2] : (parts.length === 2 ? parts[0] * 60 + parts[1] : 0);
+                if (totalSecs <= 0) return '-';
+                const speed = distanceKm / (totalSecs / 3600);
+                return `${speed.toFixed(1)} km/h`;
+            } else {
+                if (rawValue && typeof rawValue === 'string' && rawValue.includes(':') && !rawValue.includes('NaN')) {
+                    return rawValue.endsWith('min/km') ? rawValue : `${rawValue} min/km`;
+                }
+                if (!distanceKm || distanceKm <= 0 || !movingTimeStr || movingTimeStr === '-') return '-';
+                const parts = movingTimeStr.split(':').map(Number);
+                let totalSecs = parts.length === 3 ? parts[0] * 3600 + parts[1] * 60 + parts[2] : (parts.length === 2 ? parts[0] * 60 + parts[1] : 0);
+                if (totalSecs <= 0) return '-';
+                const paceSecsPerKm = totalSecs / distanceKm;
+                const paceMins = Math.floor(paceSecsPerKm / 60);
+                const paceSecs = Math.round(paceSecsPerKm % 60);
+                return `${String(paceMins).padStart(2, '0')}:${String(paceSecs).padStart(2, '0')} min/km`;
+            }
+        }
+
+        // HELPER FUNCTION: EXTRACT FINISH TIMESTAMP FOR ATHLETE
+        function getAthleteFinishTimestamp(rider) {
+            const explicitTs = rider.finish_timestamp || rider.finisher_timestamp || rider.finish_time || rider.finishtimestamp;
+            if (explicitTs) return explicitTs;
+
+            if (rider.strava_id && finisherLogGlobal && finisherLogGlobal.length > 0) {
+                const match = finisherLogGlobal.find(f => (f.strava_id || f.stravaid || '').toString().trim() === rider.strava_id.toString().trim());
+                if (match) {
+                    return match.finish_timestamp || match.finishtimestamp || match.timestamp || match.sync_timestamp || '';
+                }
+            }
+            return '';
+        }
+
+        function hmsToSecs(str) {
+            if (!str || typeof str !== 'string' || !str.includes(':')) return 0;
+            const parts = str.split(':').map(Number);
+            return parts.length === 3 ? parts[0] * 3600 + parts[1] * 60 + parts[2] : parts[0] * 60 + parts[1];
+        }
+
+        // INIT APP & TIMER
+        window.addEventListener('DOMContentLoaded', () => {
+            switchSportCategory('walk', false);
+            startAutoRefreshTimer();
+        });
+
+        function startAutoRefreshTimer() {
+            if (autoRefreshTimer) clearInterval(autoRefreshTimer);
+            autoRefreshTimer = setInterval(() => {
+                if (!document.hidden) {
+                    fetchLiveBackendData(false);
+                }
+            }, AUTO_REFRESH_INTERVAL_MS);
+        }
+
+        // SWITCH TOP SPORT CATEGORY TABS (WALK / RUN / RIDE)
+        function switchSportCategory(sportKey, fetchLive = true) {
+            activeSport = sportKey;
+            const config = SPORT_CONFIGS[activeSport];
+
+            // Update Tab UI Styles
+            ['walk', 'run', 'ride'].forEach(key => {
+                const btn = document.getElementById(`sportTab${key.charAt(0).toUpperCase() + key.slice(1)}`);
+                if (key === activeSport) {
+                    btn.className = "px-4 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 text-white bg-smartblue shadow-sm";
+                    btn.querySelector('i').classList.add('text-chartreuse');
+                } else {
+                    btn.className = "px-4 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition-all flex items-center gap-2";
+                    btn.querySelector('i').classList.remove('text-chartreuse');
+                }
+            });
+
+            // Update Dynamic Text Headings & Table Headers
+            document.getElementById('overviewSubtext').innerText = `Cumulative ${config.name.toLowerCase()}ing performance metrics and live targets`;
+            document.getElementById('podiumSubtext').innerText = `Top 3 ${config.pluralLabel.toLowerCase()} based on total distance and finish timestamp`;
+            document.getElementById('labelActiveAthletes').innerText = `Active ${config.pluralLabel}`;
+            document.getElementById('activityStreamSubtext').innerText = `Live sync activity feed across active ${config.pluralLabel.toLowerCase()}`;
+            
+            document.getElementById('thAthleteHeader').innerText = config.label;
+            document.getElementById('thAthleteHeaderDist').innerText = config.label;
+            document.getElementById('thAthleteHeaderTime').innerText = config.label;
+            document.getElementById('thActivitySpeedPaceHeader').innerText = config.metricType === 'speed' ? 'Avg Speed' : 'Avg Pace';
+
+            document.getElementById('searchInput').placeholder = `Search ${config.label.toLowerCase()}...`;
+
+            if (fetchLive) {
+                fetchLiveBackendData(false);
+            }
+        }
+        
+        // FETCH DATA FROM GOOGLE APPS SCRIPT WEB APP FOR ACTIVE SPORT
+        async function fetchLiveBackendData(userInitiated = false) {
+            const config = SPORT_CONFIGS[activeSport];
+            const refreshBtnIcon = document.querySelector('header button[title="Refresh Sync Data"] i');
+            if (userInitiated && refreshBtnIcon) {
+                refreshBtnIcon.classList.add('fa-spin');
+            }
+
+            if (!config.webAppUrl || config.webAppUrl === 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE') {
+                finisherLogGlobal = [];
+                renderDashboard(config.sampleLeaderboard, config.sampleLogs);
+                if (userInitiated) showToast("Using sample data mode.");
+                if (refreshBtnIcon) refreshBtnIcon.classList.remove('fa-spin');
+                return;
+            }
+
+            try {
+                const response = await fetch(config.webAppUrl);
+                const data = await response.json();
+
+                if (data.finisherLog) {
+                    finisherLogGlobal = data.finisherLog;
+                }
+
+                if (data.leaderboard && data.activityLog) {
+                    renderDashboard(data.leaderboard, data.activityLog);
+                    if (userInitiated) showToast(`Synced live ${config.name} data!`);
+                } else {
+                    renderDashboard(config.sampleLeaderboard, config.sampleLogs);
+                }
+            } catch (err) {
+                console.error("Error fetching live backend data:", err);
+                renderDashboard(config.sampleLeaderboard, config.sampleLogs);
+                if (userInitiated) showToast("Displaying fallback data.");
+            } finally {
+                if (refreshBtnIcon) {
+                    setTimeout(() => refreshBtnIcon.classList.remove('fa-spin'), 500);
+                }
+            }
+        }
+
+        // MAIN RENDER CONTROLLER
+        function renderDashboard(leaderboard, activityLog) {
+            globalLeaderboardRaw = leaderboard || [];
+            renderOverviewHeaderStats(globalLeaderboardRaw);
+            renderPodium(globalLeaderboardRaw);
+            
+            setupActivityLogData(activityLog);
+            filterLeaderboardData(false);
+            
+            const now = new Date();
+            document.getElementById('syncStatusTag').innerText = `Updated: ${now.toLocaleTimeString()}`;
+        }
+
+        // 1. OVERVIEW STATS CARDS
+        function renderOverviewHeaderStats(leaderboard) {
+            const config = SPORT_CONFIGS[activeSport];
+
+            const targetEl = document.getElementById('statTargetGoal');
+            if (targetEl) {
+                animateCounter(targetEl, 0, config.targetKm, 1200, 2, '<span class="text-xs font-normal text-slate-400">km</span>');
+            }
+
+            const ridersEl = document.getElementById('statTotalRiders');
+            if (ridersEl) {
+                animateCounter(ridersEl, 0, leaderboard.length, 1200, 0);
+            }
+            
+            const grandTotalDist = leaderboard.reduce((sum, r) => sum + (parseFloat(r.total_distance_km) || 0), 0);
+            const distEl = document.getElementById('statTotalDistance');
+            if (distEl) {
+                animateCounter(distEl, 0, grandTotalDist, 1200, 2, '<span class="text-xs font-normal text-slate-400">km</span>');
+            }
+
+            const totalFinishers = leaderboard.filter(r => r.finisher_status === 'FINISHED' || parseFloat(r.total_distance_km) >= config.targetKm).length;
+            const finishersEl = document.getElementById('statFinishersCount');
+            if (finishersEl) {
+                animateCounter(finishersEl, 0, totalFinishers, 1200, 0);
+            }
+        }
+
+        // 2. PODIUM FINISHER TRACKER RENDERER
+        function renderPodium(leaderboard) {
+            const config = SPORT_CONFIGS[activeSport];
+            const container = document.getElementById('podiumContainer');
+
+            const finishers = leaderboard
+                .filter(r => r.finisher_status === 'FINISHED' || parseFloat(r.total_distance_km) >= config.targetKm)
+                .sort((a, b) => (parseInt(a.rank) || 99) - (parseInt(b.rank) || 99));
+
+            const podiumConfig = [
+                { rank: 1, title: '1st Champion', border: 'border-amber-300 bg-gradient-to-b from-amber-50/40 to-white', badge: 'text-amber-800 bg-amber-100 border-amber-300' },
+                { rank: 2, title: '2nd Runner-up', border: 'border-slate-300 bg-gradient-to-b from-slate-50/50 to-white', badge: 'text-slate-700 bg-slate-100 border-slate-300' },
+                { rank: 3, title: '3rd Place', border: 'border-amber-200 bg-gradient-to-b from-orange-50/30 to-white', badge: 'text-amber-700 bg-orange-100/60 border-amber-200' }
+            ];
+
+            container.innerHTML = podiumConfig.map((pConfig, index) => {
+                const finisher = finishers[index];
+
+                if (finisher) {
+                    const avatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(finisher.athlete_name)}&background=EFF6FF&color=2563EB&bold=true`;
+                    const distVal = parseFloat(finisher.total_distance_km) || 0;
+                    const cleanTime = formatTimeValue(finisher.total_moving_time);
+                    const metricVal = getMetricDisplay(cleanTime, distVal, finisher.avg_speed_km_h || finisher.avg_pace_min_km || finisher.avg_pace);
+                    const stravaId = finisher.strava_id || finisher.athlete_id || '';
+                    const rawFinishTs = getAthleteFinishTimestamp(finisher);
+                    const formattedFinishTime = formatDateTime(rawFinishTs);
+
+                    const athleteNameHtml = stravaId
+                        ? `<a href="https://www.strava.com/athletes/${stravaId}" target="_blank" rel="noopener noreferrer" class="interactive-link font-bold text-xs sm:text-sm flex items-center gap-1">
+                            ${finisher.athlete_name}
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[9px] text-slate-400"></i>
+                           </a>`
+                        : `<h3 class="font-bold text-navy text-xs sm:text-sm">${finisher.athlete_name}</h3>`;
+
+                    return `
+                        <div class="podium-card bg-white border ${pConfig.border} p-3.5 rounded-xl flex flex-col justify-between space-y-3 shadow-xs">
+                            <div>
+                                <div class="flex items-start justify-between gap-2">
+                                    <div class="flex items-center space-x-2.5">
+                                        <img src="${avatarUrl}" alt="${finisher.athlete_name}" class="w-9 h-9 rounded-full border border-slate-200 object-cover">
+                                        <div>
+                                            ${athleteNameHtml}
+                                            <p class="text-[10px] text-slate-500 font-medium">${config.targetKm} KM Target Completed</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-[9px] font-bold px-2 py-0.5 rounded border ${pConfig.badge} tracking-tight">
+                                        ${pConfig.title}
+                                    </span>
+                                </div>
+
+                                <!-- 3-Column Compact Metrics -->
+                                <div class="grid grid-cols-3 gap-1.5 mt-3 pt-2.5 border-t border-slate-100 text-center">
+                                    <div>
+                                        <span class="text-[8px] uppercase tracking-wider text-slate-400 block font-semibold">Distance</span>
+                                        <span class="text-xs font-extrabold text-navy font-mono">${formatDistanceKm(finisher.total_distance_km)} km</span>
+                                    </div>
+                                    <div>
+                                        <span class="text-[8px] uppercase tracking-wider text-slate-400 block font-semibold">${config.metricType === 'speed' ? 'Avg Speed' : 'Avg Pace'}</span>
+                                        <span class="text-xs font-bold text-smartblue font-mono">${metricVal}</span>
+                                    </div>
+                                    <div>
+                                        <span class="text-[8px] uppercase tracking-wider text-slate-400 block font-semibold">Moving Time</span>
+                                        <span class="text-xs font-bold text-slate-600 font-mono">${cleanTime}</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Finish Time Info Box -->
+                            <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[10px]">
+                                <span class="text-slate-500 font-medium">Finish Timestamp:</span>
+                                <span class="font-mono text-fresh font-bold">${formattedFinishTime}</span>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    return `
+                        <div class="bg-white/60 border border-dashed border-slate-200 p-3.5 rounded-xl flex flex-col justify-between space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                                    ${pConfig.title}
+                                </span>
+                                <span class="text-[9px] text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded font-medium">
+                                    Open Position
+                                </span>
+                            </div>
+
+                            <div class="py-2.5 text-center">
+                                <div class="text-xs font-bold text-slate-700">Podium Slot Available</div>
+                                <p class="text-[10px] text-slate-400 mt-0.5">Be the next ${config.label.toLowerCase()} to complete the ${config.targetKm} KM goal!</p>
+                            </div>
+
+                            <div class="w-full bg-slate-100 rounded-full h-1 overflow-hidden">
+                                <div class="bg-smartblue/20 h-full w-0"></div>
+                            </div>
+                        </div>
+                    `;
+                }
+            }).join('');
+        }
+
+        // LEADERBOARD FILTER & SORT
+        function filterLeaderboardData(resetPage = true) {
+            const config = SPORT_CONFIGS[activeSport];
+            if (resetPage) currentLeaderboardPage = 1;
+            const query = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+            
+            let filtered = globalLeaderboardRaw.filter(rider => {
+                if (!query) return true;
+                const name = (rider.athlete_name || '').toLowerCase();
+                const status = (rider.finisher_status || '').toLowerCase();
+                const dist = formatDistanceKm(rider.total_distance_km).toLowerCase();
+                return name.includes(query) || status.includes(query) || dist.includes(query);
+            });
+
+            if (currentActiveTab === 'leaderboard') {
+                processedTabDataset = [...filtered].sort((a, b) => (parseInt(a.rank) || 999) - (parseInt(b.rank) || 999));
+            } else if (currentActiveTab === 'distance') {
+                processedTabDataset = [...filtered].sort((a, b) => {
+                    const distA = parseFloat(a.total_distance_km) || 0;
+                    const distB = parseFloat(b.total_distance_km) || 0;
+                    if (Math.abs(distB - distA) >= 0.01) {
+                        return distB - distA;
+                    }
+                    return hmsToSecs(a.total_moving_time) - hmsToSecs(b.total_moving_time);
+                });
+            } else if (currentActiveTab === 'finishtime') {
+                processedTabDataset = [...filtered].sort((a, b) => {
+                    const isFinA = a.finisher_status === 'FINISHED' || parseFloat(a.total_distance_km) >= config.targetKm;
+                    const isFinB = b.finisher_status === 'FINISHED' || parseFloat(b.total_distance_km) >= config.targetKm;
+
+                    if (isFinA && isFinB) {
+                        const tsA = getAthleteFinishTimestamp(a);
+                        const tsB = getAthleteFinishTimestamp(b);
+                        const timeA = tsA ? new Date(tsA).getTime() : Infinity;
+                        const timeB = tsB ? new Date(tsB).getTime() : Infinity;
+                        if (timeA !== timeB) return timeA - timeB;
+                        return parseFloat(b.total_distance_km) - parseFloat(a.total_distance_km);
+                    }
+                    if (isFinA) return -1;
+                    if (isFinB) return 1;
+                    return parseFloat(b.total_distance_km) - parseFloat(a.total_distance_km);
+                });
+            }
+
+            renderCurrentLeaderboardTab();
+        }
+
+        // RENDER ACTIVE COMPACT TAB
+        function renderCurrentLeaderboardTab() {
+            const totalItems = processedTabDataset.length;
+            const totalPages = Math.ceil(totalItems / LEADERBOARD_ITEMS_PER_PAGE) || 1;
+
+            if (currentLeaderboardPage > totalPages) currentLeaderboardPage = totalPages;
+            if (currentLeaderboardPage < 1) currentLeaderboardPage = 1;
+
+            const startIndex = (currentLeaderboardPage - 1) * LEADERBOARD_ITEMS_PER_PAGE;
+            const endIndex = Math.min(startIndex + LEADERBOARD_ITEMS_PER_PAGE, totalItems);
+            const pageData = processedTabDataset.slice(startIndex, endIndex);
+
+            if (currentActiveTab === 'leaderboard') {
+                renderLeaderboardTable(pageData);
+            } else if (currentActiveTab === 'distance') {
+                renderLeaderboardDistTable(pageData);
+            } else if (currentActiveTab === 'finishtime') {
+                renderLeaderboardTimeTable(pageData);
+            }
+
+            updateLeaderboardPaginationControls(totalItems > 0 ? startIndex + 1 : 0, endIndex, totalItems, totalPages);
+        }
+
+        // TAB 1: MAIN LEADERBOARD COMPACT VIEW
+        function renderLeaderboardTable(leaderboardPageData) {
+            const config = SPORT_CONFIGS[activeSport];
+            const tbody = document.getElementById('leaderboardBody');
+
+            if (!leaderboardPageData || leaderboardPageData.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="3" class="py-4 text-center text-slate-400 text-xs">No ${config.pluralLabel.toLowerCase()} found.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = leaderboardPageData.map((rider, index) => {
+                const rank = parseInt(rider.rank) || (index + 1);
+                const isFinisher = rider.finisher_status === 'FINISHED' || parseFloat(rider.total_distance_km) >= config.targetKm;
+                const distance = parseFloat(rider.total_distance_km) || 0;
+                const progressPctNum = Math.min(100, ((distance / config.targetKm) * 100));
+                const progressPct = progressPctNum.toFixed(1);
+                const stravaId = rider.strava_id || rider.athlete_id || '';
+                const totalActs = rider.total_activities || rider.activities || 1;
+                const rawFinishTs = getAthleteFinishTimestamp(rider);
+                const formattedFinishTime = formatDateTime(rawFinishTs);
+
+                const athleteNameHtml = stravaId
+                    ? `<a href="https://www.strava.com/athletes/${stravaId}" target="_blank" rel="noopener noreferrer" class="interactive-link font-bold whitespace-nowrap">
+                        ${rider.athlete_name}
+                       </a>`
+                    : `<span class="font-bold text-navy whitespace-nowrap">${rider.athlete_name}</span>`;
+
+                const statusTextHtml = isFinisher
+                    ? `<span class="text-[10px] text-fresh font-bold">FINISHER</span>`
+                    : `<span class="text-[10px] text-slate-400 font-medium">IN PROGRESS</span>`;
+
+                const finishTimeTextHtml = isFinisher && formattedFinishTime !== '-'
+                    ? `<span class="text-[10px] font-mono text-fresh font-semibold flex items-center gap-1">
+                        <i class="fa-regular fa-clock text-[9px]"></i> ${formattedFinishTime}
+                       </span>`
+                    : `<span class="text-[10px] font-mono text-slate-400 flex items-center gap-1">
+                        <i class="fa-regular fa-clock text-[9px]"></i> -
+                       </span>`;
+
+                const totalActsHtml = `<span class="text-[10px] text-slate-400 font-medium flex items-center gap-1">
+                    <i class="fa-solid ${config.icon} text-[9px] text-smartblue"></i> ${totalActs} ${totalActs === 1 ? config.activitySingular : config.activityPlural}
+                </span>`;
+
+                return `
+                    <tr class="hover:bg-slate-50/80 transition-colors">
+                        <td class="py-2 px-3 font-bold ${rank <= 3 ? 'text-smartblue' : 'text-slate-600'} text-center text-xs align-top pt-2.5">
+                            ${rank <= 3 ? `#${rank}` : rank}
+                        </td>
+                        <td class="py-2 px-3">
+                            <div class="flex flex-col space-y-0.5">
+                                <div class="text-xs">
+                                    ${athleteNameHtml}
+                                </div>
+                                <div>
+                                    ${statusTextHtml}
+                                </div>
+                                <div>
+                                    ${finishTimeTextHtml}
+                                </div>
+                            </div>
+                        </td>
+                        <td class="py-2 px-3 min-w-[180px]">
+                            <div class="flex flex-col space-y-1">
+                                <div class="flex items-center justify-start text-xs font-mono">
+                                    <span class="font-extrabold text-navy"><span class="distance-num-anim" data-target="${distance}">0.00</span> / <span class="text-slate-400 font-normal text-[11px]">${formatDistanceKm(config.targetKm)} km</span></span>
+                                </div>
+                                <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+                                    <div class="h-full ${isFinisher ? 'bg-emerald-500' : 'bg-smartblue'} progress-bar-fluid" style="width: 0%; transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);" data-progress="${progressPct}%"></div>
+                                </div>
+                                <div class="flex items-center justify-between text-xs font-mono">
+                                    ${totalActsHtml}
+                                    <span class="text-[10px] distance-pct-anim font-bold ${isFinisher ? 'text-fresh' : 'text-slate-500'}" data-target-pct="${progressPctNum}">0.0%</span>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            setTimeout(() => {
+                document.querySelectorAll('#leaderboardBody .progress-bar-fluid').forEach(bar => {
+                    const targetProgress = bar.getAttribute('data-progress');
+                    bar.style.width = targetProgress;
+                });
+
+                document.querySelectorAll('#leaderboardBody .distance-num-anim').forEach(numEl => {
+                    const targetVal = parseFloat(numEl.getAttribute('data-target')) || 0;
+                    animateValue(numEl, 0, targetVal, 1000);
+                });
+
+                document.querySelectorAll('#leaderboardBody .distance-pct-anim').forEach(pctEl => {
+                    const targetPct = parseFloat(pctEl.getAttribute('data-target-pct')) || 0;
+                    animateValuePct(pctEl, 0, targetPct, 1000);
+                });
+            }, 40);
+        }
+
+        // TAB 2: LEADERBOARD BY DISTANCE COMPACT VIEW
+        function renderLeaderboardDistTable(leaderboardPageData) {
+            const config = SPORT_CONFIGS[activeSport];
+            const tbody = document.getElementById('leaderboardDistBody');
+
+            if (!leaderboardPageData || leaderboardPageData.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="3" class="py-4 text-center text-slate-400 text-xs">No ${config.pluralLabel.toLowerCase()} found.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = leaderboardPageData.map((rider, index) => {
+                const rank = (currentLeaderboardPage - 1) * LEADERBOARD_ITEMS_PER_PAGE + index + 1;
+                const isFinisher = rider.finisher_status === 'FINISHED' || parseFloat(rider.total_distance_km) >= config.targetKm;
+                const distance = parseFloat(rider.total_distance_km) || 0;
+                const stravaId = rider.strava_id || rider.athlete_id || '';
+                const totalActs = rider.total_activities || rider.activities || 1;
+                const rawFinishTs = getAthleteFinishTimestamp(rider);
+                const formattedFinishTime = formatDateTime(rawFinishTs);
+
+                const athleteNameHtml = stravaId
+                    ? `<a href="https://www.strava.com/athletes/${stravaId}" target="_blank" rel="noopener noreferrer" class="interactive-link font-bold whitespace-nowrap">
+                        ${rider.athlete_name}
+                       </a>`
+                    : `<span class="font-bold text-navy whitespace-nowrap">${rider.athlete_name}</span>`;
+
+                const statusTextHtml = isFinisher
+                    ? `<span class="text-[10px] text-fresh font-bold">FINISHER</span>`
+                    : `<span class="text-[10px] text-slate-400 font-medium">IN PROGRESS</span>`;
+
+                const finishTimeTextHtml = isFinisher && formattedFinishTime !== '-'
+                    ? `<span class="text-[10px] font-mono text-fresh font-semibold flex items-center gap-1">
+                        <i class="fa-regular fa-clock text-[9px]"></i> ${formattedFinishTime}
+                       </span>`
+                    : `<span class="text-[10px] font-mono text-slate-400 flex items-center gap-1">
+                        <i class="fa-regular fa-clock text-[9px]"></i> -
+                       </span>`;
+
+                const totalActsHtml = `<span class="text-[10px] text-slate-400 font-medium flex items-center gap-1">
+                    <i class="fa-solid ${config.icon} text-[9px] text-smartblue"></i> ${totalActs} ${totalActs === 1 ? config.activitySingular : config.activityPlural}
+                </span>`;
+
+                return `
+                    <tr class="hover:bg-slate-50/80 transition-colors">
+                        <td class="py-2 px-3 font-bold text-slate-600 text-center text-xs align-top pt-2.5">${rank}</td>
+                        <td class="py-2 px-3">
+                            <div class="flex flex-col space-y-0.5">
+                                <div class="text-xs">
+                                    ${athleteNameHtml}
+                                </div>
+                                <div>
+                                    ${statusTextHtml}
+                                </div>
+                                <div>
+                                    ${finishTimeTextHtml}
+                                </div>
+                            </div>
+                        </td>
+                        <td class="py-2 px-3 align-top pt-2.5">
+                            <div class="flex flex-col space-y-0.5">
+                                <div class="font-bold text-navy font-mono text-xs">
+                                    ${formatDistanceKm(distance)} km
+                                </div>
+                                <div>
+                                    ${totalActsHtml}
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // TAB 3: LEADERBOARD BY FINISH TIME COMPACT VIEW
+        function renderLeaderboardTimeTable(leaderboardPageData) {
+            const config = SPORT_CONFIGS[activeSport];
+            const tbody = document.getElementById('leaderboardTimeBody');
+
+            if (!leaderboardPageData || leaderboardPageData.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="3" class="py-4 text-center text-slate-400 text-xs">No ${config.pluralLabel.toLowerCase()} found.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = leaderboardPageData.map((rider, index) => {
+                const rank = (currentLeaderboardPage - 1) * LEADERBOARD_ITEMS_PER_PAGE + index + 1;
+                const isFinisher = rider.finisher_status === 'FINISHED' || parseFloat(rider.total_distance_km) >= config.targetKm;
+                const stravaId = rider.strava_id || rider.athlete_id || '';
+                const rawFinishTs = getAthleteFinishTimestamp(rider);
+                const formattedFinishTime = formatDateTime(rawFinishTs);
+
+                const athleteNameHtml = stravaId
+                    ? `<a href="https://www.strava.com/athletes/${stravaId}" target="_blank" rel="noopener noreferrer" class="interactive-link font-bold whitespace-nowrap">
+                        ${rider.athlete_name}
+                       </a>`
+                    : `<span class="font-bold text-navy whitespace-nowrap">${rider.athlete_name}</span>`;
+
+                const statusTextHtml = isFinisher
+                    ? `<span class="text-[10px] text-fresh font-bold">FINISHER</span>`
+                    : `<span class="text-[10px] text-slate-400 font-medium">IN PROGRESS</span>`;
+
+                return `
+                    <tr class="hover:bg-slate-50/80 transition-colors">
+                        <td class="py-2 px-3 font-bold text-slate-600 text-center text-xs align-top pt-2.5">${rank}</td>
+                        <td class="py-2 px-3">
+                            <div class="flex flex-col space-y-0.5">
+                                <div class="text-xs">
+                                    ${athleteNameHtml}
+                                </div>
+                                <div>
+                                    ${statusTextHtml}
+                                </div>
+                            </div>
+                        </td>
+                        <td class="py-2 px-3 align-top pt-2.5">
+                            <span class="font-mono text-xs ${isFinisher ? 'text-fresh font-bold' : 'text-slate-400'}">${formattedFinishTime}</span>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // UPDATE PAGINATION CONTROLS FOR LEADERBOARD
+        function updateLeaderboardPaginationControls(startItem, endItem, totalItems, totalPages) {
+            const infoEl = document.getElementById('leaderboardPaginationInfo');
+            const prevBtn = document.getElementById('btnPrevLeaderboardPage');
+            const nextBtn = document.getElementById('btnNextLeaderboardPage');
+            const pageNumbersEl = document.getElementById('leaderboardPageNumbers');
+
+            infoEl.innerText = totalItems > 0 ? `Showing ${startItem}–${endItem} of ${totalItems}` : `Showing 0 entries`;
+
+            prevBtn.disabled = currentLeaderboardPage <= 1 || totalItems === 0;
+            nextBtn.disabled = currentLeaderboardPage >= totalPages || totalItems === 0;
+
+            let pageButtonsHtml = '';
+            for (let i = 1; i <= totalPages; i++) {
+                if (i === currentLeaderboardPage) {
+                    pageButtonsHtml += `<span class="px-2 py-0.5 bg-smartblue text-white font-bold rounded text-[11px]">${i}</span>`;
+                } else {
+                    pageButtonsHtml += `<button onclick="goToLeaderboardPage(${i})" class="px-2 py-0.5 text-slate-600 hover:text-smartblue active:text-navy transition-colors font-medium text-[11px]">${i}</button>`;
+                }
+            }
+            pageNumbersEl.innerHTML = pageButtonsHtml;
+        }
+
+        function changeLeaderboardPage(delta) {
+            currentLeaderboardPage += delta;
+            renderCurrentLeaderboardTab();
+        }
+
+        function goToLeaderboardPage(pageNum) {
+            currentLeaderboardPage = pageNum;
+            renderCurrentLeaderboardTab();
+        }
+
+        // SETUP ACTIVITY LOG & INITIALIZE PAGINATION
+        function setupActivityLogData(activityLog) {
+            if (!activityLog || activityLog.length === 0) {
+                globalActivityLogs = [];
+                filteredActivityLogs = [];
+            } else {
+                globalActivityLogs = [...activityLog]
+                    .filter(log => log && log.athlete_name && log.athlete_name.toString().trim() !== '')
+                    .sort((a, b) => {
+                        const getTime = (ts) => {
+                            if (!ts) return 0;
+                            let cleanStr = ts.toString().trim();
+                            if (cleanStr.includes(' ') && !cleanStr.includes('T')) {
+                                cleanStr = cleanStr.replace(' ', 'T');
+                            }
+                            const parsed = new Date(cleanStr).getTime();
+                            return isNaN(parsed) ? 0 : parsed;
+                        };
+                        return getTime(b.sync_timestamp || b.synctimestamp || b.timestamp) - getTime(a.sync_timestamp || a.synctimestamp || a.timestamp);
+                    });
+            }
+
+            filterActivityData();
+        }
+
+        function filterActivityData() {
+            const query = (document.getElementById('activitySearchInput').value || '').toLowerCase().trim();
+            
+            if (!query) {
+                filteredActivityLogs = [...globalActivityLogs];
+            } else {
+                filteredActivityLogs = globalActivityLogs.filter(log => {
+                    const name = (log.athlete_name || '').toLowerCase();
+                    const dist = formatDistanceKm(log.distance_km || log.distance).toLowerCase();
+                    const movingTime = formatTimeValue(log.moving_time).toLowerCase();
+                    const timeStamp = formatDateTime(log.sync_timestamp || log.synctimestamp || log.timestamp || '').toLowerCase();
+                    return name.includes(query) || dist.includes(query) || movingTime.includes(query) || timeStamp.includes(query);
+                });
+            }
+
+            currentActivityPage = 1;
+            renderActivityLogTable();
+        }
+
+        // RENDER PAGINATED COMPACT ACTIVITY FEED
+        function renderActivityLogTable() {
+            const tbody = document.getElementById('activityLogBody');
+            const totalItems = filteredActivityLogs.length;
+
+            if (totalItems === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="py-4 text-center text-slate-400 text-xs">No activity log entries found.</td></tr>`;
+                updateActivityPaginationControls(0, 0, 0, 0);
+                return;
+            }
+
+            const totalPages = Math.ceil(totalItems / ACTIVITY_ITEMS_PER_PAGE);
+            if (currentActivityPage > totalPages) currentActivityPage = totalPages;
+            if (currentActivityPage < 1) currentActivityPage = 1;
+
+            const startIndex = (currentActivityPage - 1) * ACTIVITY_ITEMS_PER_PAGE;
+            const endIndex = Math.min(startIndex + ACTIVITY_ITEMS_PER_PAGE, totalItems);
+            const pageData = filteredActivityLogs.slice(startIndex, endIndex);
+
+            tbody.innerHTML = pageData.map(log => {
+                const rawTimestamp = log.sync_timestamp || log.synctimestamp || log.timestamp || '';
+                const formattedTimestamp = formatDateTime(rawTimestamp);
+
+                const cleanMovingTime = formatTimeValue(log.moving_time);
+                const distKm = parseFloat(log.distance_km || log.distance) || 0;
+                const metricVal = getMetricDisplay(cleanMovingTime, distKm, log.avg_speed_km_h || log.avg_speed_kmh || log.avg_pace_min_km || log.avg_pace);
+                const stravaId = log.strava_id || log.athlete_id || '';
+
+                const nameHtml = stravaId
+                    ? `<a href="https://www.strava.com/athletes/${stravaId}" target="_blank" rel="noopener noreferrer" class="interactive-link font-bold">
+                        ${log.athlete_name}
+                       </a>`
+                    : `<span class="font-bold text-navy">${log.athlete_name}</span>`;
+
+                return `
+                    <tr class="hover:bg-slate-50/80 transition-colors">
+                        <td class="py-2 px-3">${nameHtml}</td>
+                        <td class="py-2 px-3 font-semibold text-navy font-mono">${formatDistanceKm(distKm)} km</td>
+                        <td class="py-2 px-3 font-mono text-smartblue font-semibold">${metricVal}</td>
+                        <td class="py-2 px-3 font-mono text-slate-500">${log.elevation_m || log.elevation || 0} m</td>
+                        <td class="py-2 px-3 font-mono text-slate-500">${cleanMovingTime}</td>
+                        <td class="py-2 px-3 text-right font-mono text-slate-400 text-[11px]">${formattedTimestamp}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            updateActivityPaginationControls(startIndex + 1, endIndex, totalItems, totalPages);
+        }
+
+        function updateActivityPaginationControls(startItem, endItem, totalItems, totalPages) {
+            const infoEl = document.getElementById('activityPaginationInfo');
+            const prevBtn = document.getElementById('btnPrevActivityPage');
+            const nextBtn = document.getElementById('btnNextActivityPage');
+            const pageNumbersEl = document.getElementById('activityPageNumbers');
+
+            infoEl.innerText = totalItems > 0 ? `Showing ${startItem}–${endItem} of ${totalItems}` : `Showing 0 entries`;
+
+            prevBtn.disabled = currentActivityPage <= 1 || totalItems === 0;
+            nextBtn.disabled = currentActivityPage >= totalPages || totalItems === 0;
+
+            let pageButtonsHtml = '';
+            for (let i = 1; i <= totalPages; i++) {
+                if (i === currentActivityPage) {
+                    pageButtonsHtml += `<span class="px-2 py-0.5 bg-smartblue text-white font-bold rounded text-[11px]">${i}</span>`;
+                } else {
+                    pageButtonsHtml += `<button onclick="goToActivityPage(${i})" class="px-2 py-0.5 text-slate-600 hover:text-smartblue active:text-navy transition-colors font-medium text-[11px]">${i}</button>`;
+                }
+            }
+            pageNumbersEl.innerHTML = pageButtonsHtml;
+        }
+
+        function changeActivityPage(delta) {
+            currentActivityPage += delta;
+            renderActivityLogTable();
+        }
+
+        function goToActivityPage(pageNum) {
+            currentActivityPage = pageNum;
+            renderActivityLogTable();
+        }
+
+        // TAB SWITCHING CONTROLLER (MAIN / BY DISTANCE / BY FINISH TIME)
+        function switchTab(tabName) {
+            currentActiveTab = tabName;
+            currentLeaderboardPage = 1;
+
+            const leaderboardTab = document.getElementById('leaderboardTab');
+            const leaderboardDistTab = document.getElementById('leaderboardDistTab');
+            const leaderboardTimeTab = document.getElementById('leaderboardTimeTab');
+            
+            const tabBtnLeaderboard = document.getElementById('tabBtnLeaderboard');
+            const tabBtnLeaderboardDist = document.getElementById('tabBtnLeaderboardDist');
+            const tabBtnLeaderboardTime = document.getElementById('tabBtnLeaderboardTime');
+
+            const activeBtnClass = "text-xs font-bold text-smartblue border-b-2 border-smartblue pb-1 transition-colors flex items-center gap-1.5";
+            const inactiveBtnClass = "text-xs font-semibold text-slate-500 hover:text-smartblue active:text-navy pb-1 transition-colors flex items-center gap-1.5";
+
+            if (tabName === 'leaderboard') {
+                leaderboardTab.classList.remove('hidden');
+                leaderboardDistTab.classList.add('hidden');
+                leaderboardTimeTab.classList.add('hidden');
+                
+                tabBtnLeaderboard.className = activeBtnClass;
+                tabBtnLeaderboardDist.className = inactiveBtnClass;
+                tabBtnLeaderboardTime.className = inactiveBtnClass;
+            } else if (tabName === 'distance') {
+                leaderboardTab.classList.add('hidden');
+                leaderboardDistTab.classList.remove('hidden');
+                leaderboardTimeTab.classList.add('hidden');
+
+                tabBtnLeaderboard.className = inactiveBtnClass;
+                tabBtnLeaderboardDist.className = activeBtnClass;
+                tabBtnLeaderboardTime.className = inactiveBtnClass;
+            } else if (tabName === 'finishtime') {
+                leaderboardTab.classList.add('hidden');
+                leaderboardDistTab.classList.add('hidden');
+                leaderboardTimeTab.classList.remove('hidden');
+
+                tabBtnLeaderboard.className = inactiveBtnClass;
+                tabBtnLeaderboardDist.className = inactiveBtnClass;
+                tabBtnLeaderboardTime.className = activeBtnClass;
+            }
+
+            filterLeaderboardData(true);
+        }
+
+        // TOAST NOTIFICATION CONTROLLER
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').innerText = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
