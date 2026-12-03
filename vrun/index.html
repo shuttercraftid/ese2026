@@ -218,7 +218,7 @@
                     <div class="flex items-center space-x-2 w-full sm:w-auto">
                         <div class="relative w-full sm:w-52">
                             <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-[11px]"></i>
-                            <input type="text" id="searchInput" onkeyup="filterLeaderboardData()" placeholder="Search runner..." class="w-full pl-7 pr-3 py-1 bg-white border border-slate-200 rounded-lg text-xs text-navy placeholder:text-slate-400 focus:outline-none focus:border-smartblue transition-colors">
+                            <input type="text" id="searchInput" onkeyup="filterLeaderboardData(true)" placeholder="Search runner..." class="w-full pl-7 pr-3 py-1 bg-white border border-slate-200 rounded-lg text-xs text-navy placeholder:text-slate-400 focus:outline-none focus:border-smartblue transition-colors">
                         </div>
                     </div>
                 </div>
@@ -612,8 +612,10 @@
             renderOverviewHeaderStats(globalLeaderboardRaw);
             renderPodium(globalLeaderboardRaw);
             
-            filterLeaderboardData();
+            // Setup Activity Logs first so global variables exist
             setupActivityLogData(activityLog);
+            // Render Leaderboard table & pagination cleanly
+            filterLeaderboardData(false);
             
             const now = new Date();
             document.getElementById('syncStatusTag').innerText = `Updated: ${now.toLocaleTimeString()}`;
@@ -744,7 +746,8 @@
         }
 
         // LEADERBOARD FILTER & SORT
-        function filterLeaderboardData() {
+        function filterLeaderboardData(resetPage = true) {
+            if (resetPage) currentLeaderboardPage = 1;
             const query = (document.getElementById('searchInput').value || '').toLowerCase().trim();
             
             let filtered = globalLeaderboardRaw.filter(rider => {
@@ -1164,6 +1167,7 @@
             updateActivityPaginationControls(startIndex + 1, endIndex, totalItems, totalPages);
         }
 
+        // FIXED: Target #activityPageNumbers instead of #leaderboardPageNumbers
         function updateActivityPaginationControls(startItem, endItem, totalItems, totalPages) {
             const infoEl = document.getElementById('activityPaginationInfo');
             const prevBtn = document.getElementById('btnPrevActivityPage');
