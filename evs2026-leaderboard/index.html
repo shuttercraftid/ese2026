@@ -132,19 +132,16 @@
                 <button id="sportTabWalk" onclick="switchSportCategory('walk')" class="px-4 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 text-white bg-smartblue shadow-sm">
                     <i class="fa-solid fa-person-walking text-chartreuse text-sm"></i>
                     <span>WALK</span>
-                    
                 </button>
                 <!-- Run Tab Button -->
                 <button id="sportTabRun" onclick="switchSportCategory('run')" class="px-4 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition-all flex items-center gap-2">
                     <i class="fa-solid fa-person-running text-sm"></i>
                     <span>RUN</span>
-                    
                 </button>
                 <!-- Ride Tab Button -->
                 <button id="sportTabRide" onclick="switchSportCategory('ride')" class="px-4 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition-all flex items-center gap-2">
                     <i class="fa-solid fa-person-biking text-sm"></i>
                     <span>RIDE</span>
-                    
                 </button>
             </div>
         </div>
@@ -632,7 +629,7 @@
 
         // INIT APP & TIMER
         window.addEventListener('DOMContentLoaded', () => {
-            switchSportCategory('walk', false);
+            switchSportCategory('walk', true); // Enabled immediate live fetch on page load
             startAutoRefreshTimer();
         });
 
@@ -715,7 +712,7 @@
                 renderDashboard(config.sampleLeaderboard, config.sampleLogs);
                 if (userInitiated) showToast("Displaying fallback data.");
             } finally {
-                if (refreshBtnIcon) {
+                if (refreshIcon) {
                     setTimeout(() => refreshBtnIcon.classList.remove('fa-spin'), 500);
                 }
             }
