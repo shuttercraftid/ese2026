@@ -121,7 +121,6 @@
 
         <!-- HERO & EVENT DESCRIPTION SECTION -->
         <section class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 relative overflow-hidden shadow-sm">
-            <!-- Sleek Accent Gradient Background Elements -->
             <div class="absolute -right-20 -top-20 w-80 h-80 bg-smartblue/5 rounded-full blur-3xl pointer-events-none"></div>
             <div class="absolute -left-20 -bottom-20 w-80 h-80 bg-navy/5 rounded-full blur-3xl pointer-events-none"></div>
 
@@ -217,70 +216,41 @@
             </div>
         </section>
 
-        <!-- LIVE LEADERBOARD DASHBOARDS HYPERLINKS SECTION -->
+        <!-- LIVE UNIFIED LEADERBOARD DASHBOARD HYPERLINK SECTION -->
         <section class="space-y-4">
             <div>
                 <h3 class="text-base font-extrabold text-navy flex items-center gap-2 uppercase tracking-wide">
-                    <i class="fa-solid fa-trophy text-smartblue"></i> Official Event Leaderboards
+                    <i class="fa-solid fa-trophy text-smartblue"></i> Official Event Leaderboard
                 </h3>
-                <p class="text-xs text-slate-500">View real-time standings, finisher logs, and cumulative progress streams</p>
+                <p class="text-xs text-slate-500">View real-time standings, finisher logs, and cumulative progress streams for Walk, Run, and Ride</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <!-- Virtual Walking Leaderboard Card -->
-                <a href="/vwalk" target="_blank" rel="noopener noreferrer" class="action-card bg-white border border-slate-200 p-5 rounded-xl block group">
-                    <div class="space-y-3">
-                        <div class="flex items-center justify-between">
-                            <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-smartblue text-white uppercase tracking-wider">
-                                WALK CATEGORY
-                            </span>
-                            <i class="fa-solid fa-arrow-right text-xs text-slate-400 group-hover:text-smartblue group-hover:translate-x-1 transition-all"></i>
-                        </div>
+            <!-- Single Unified Leaderboard Target Card -->
+            <a href="https://emerging.my.id/evs2026-leaderboard" target="_blank" rel="noopener noreferrer" class="action-card bg-white border border-slate-200 p-6 rounded-2xl block group shadow-xs">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div class="flex items-center space-x-4">
                         <div>
-                            <h4 class="font-bold text-navy text-base group-hover:text-smartblue group-active:text-smartblue-active transition-colors">
-                                Virtual Walking Leaderboard
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-smartblue text-white uppercase tracking-wider">
+                                    UNIFIED DASHBOARD
+                                </span>
+                                <span class="text-[10px] font-semibold text-slate-500">
+                                    Walk • Run • Ride
+                                </span>
+                            </div>
+                            <h4 class="font-black text-navy text-lg group-hover:text-smartblue group-active:text-smartblue-active transition-colors mt-1">
+                                EVS2026 Leaderboard
                             </h4>
-                            <p class="text-xs text-slate-500 mt-1">Check 21 KM Walk standings & progress logs</p>
+                            <p class="text-xs text-slate-500 mt-0.5">
+                                Track Walk, Run and Cycling standings
+                            </p>
                         </div>
                     </div>
-                </a>
-
-                <!-- Virtual Running Leaderboard Card -->
-                <a href="/vrun" target="_blank" rel="noopener noreferrer" class="action-card bg-white border border-slate-200 p-5 rounded-xl block group">
-                    <div class="space-y-3">
-                        <div class="flex items-center justify-between">
-                            <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-smartblue text-white uppercase tracking-wider">
-                                RUN CATEGORY
-                            </span>
-                            <i class="fa-solid fa-arrow-right text-xs text-slate-400 group-hover:text-smartblue group-hover:translate-x-1 transition-all"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-navy text-base group-hover:text-smartblue group-active:text-smartblue-active transition-colors">
-                                Virtual Running Leaderboard
-                            </h4>
-                            <p class="text-xs text-slate-500 mt-1">Check 42 KM Marathon standings & progress logs</p>
-                        </div>
+                    <div class="flex items-center space-x-2 text-xs font-bold text-smartblue group-hover:translate-x-1 transition-all self-end sm:self-center">
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
                     </div>
-                </a>
-
-                <!-- Virtual Cycling Leaderboard Card -->
-                <a href="/vride" target="_blank" rel="noopener noreferrer" class="action-card bg-white border border-slate-200 p-5 rounded-xl block group">
-                    <div class="space-y-3">
-                        <div class="flex items-center justify-between">
-                            <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-smartblue text-white uppercase tracking-wider">
-                                RIDE CATEGORY
-                            </span>
-                            <i class="fa-solid fa-arrow-right text-xs text-slate-400 group-hover:text-smartblue group-hover:translate-x-1 transition-all"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-navy text-base group-hover:text-smartblue group-active:text-smartblue-active transition-colors">
-                                Virtual Cycling Leaderboard
-                            </h4>
-                            <p class="text-xs text-slate-500 mt-1">Check 65 KM Ride standings & progress logs</p>
-                        </div>
-                    </div>
-                </a>
-            </div>
+                </div>
+            </a>
         </section>
 
         <!-- PARTICIPANT SECTION - COMPACT DATA TABLES VIEW -->
