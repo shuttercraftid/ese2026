@@ -99,81 +99,27 @@
     <!-- Main Content Area -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-grow space-y-8">
 
-        <!-- Top Section: Upload Box & Configuration Overview -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-
-            <!-- File Upload Dropzone (2 cols on lg) -->
-            <div class="lg:col-span-2 bg-white border border-slate-200 rounded-2xl p-6 flex flex-col justify-between shadow-sm hover:shadow-md transition">
-                <div>
-                    <!-- Tool Description -->
-                    <div class="mb-5 pb-4 border-b border-slate-100">
-						<div class="inline-flex items-center gap-2 py-1 text-smartblue text-xs font-bold uppercase tracking-wider">
-							Tools • Wireless
-						</div>
-                        <h2 class="text-xl sm:text-4xl font-black text-navy tracking-tight leading-tight">
-                            Life is Too Short. <span class="text-smartblue">Let's Automate!</span>
-                        </h2>
-                        <p class="text-xs sm:text-sm text-slate-600 mt-1">
-                            Just list the access point, then drop the file of the list here. Generate script in browser, no files save in the server.
-                        </p>
-                    </div>
-
-                    <div class="flex flex-col mb-4 space-y-1.5">
-                        <div class="flex justify-between items-center">
-                            <h3 class="text-xs font-extrabold uppercase tracking-wider text-navy flex items-center space-x-2">
-                                <i class="fa-solid fa-file-excel text-emerald-600"></i>
-                                <span>1. Upload Access Point List</span>
-                            </h3>
-                        </div>
-                        
-                        <!-- Column Rules -->
-                        <div class="text-xs text-slate-500 space-y-1 pt-1">
-                            <p class="font-medium text-slate-600">&bull; Row number 1 will be used as column header.</p>
-                            <p class="font-medium text-slate-600">&bull; Expected columns:</p>
-                            <p class="pl-3 leading-normal text-slate-500">
-                                A=AP Hostname || B=AP IP Management || C=AP IP MGMT Subnet Mask || D=AP MGMT Gateway || E=Primary WLC Hostname || F=Primary WLC IP || G=Secondary WLC Hostname || H=Secondary WLC IP
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Dropzone -->
-                    <div id="dropzone" 
-                         onclick="document.getElementById('fileInput').click()" 
-                         ondragover="handleDragOver(event)" 
-                         onmouseleave="handleDragLeave(event)"
-                         ondrop="handleFileDrop(event)"
-                         class="border-2 border-dashed border-slate-300 hover:border-smartblue bg-slate-50/60 hover:bg-smartblue-light rounded-xl p-8 text-center transition duration-200 cursor-pointer group flex flex-col items-center justify-center space-y-3">
-                        <input type="file" id="fileInput" class="hidden" accept=".xlsx, .xls, .csv" onchange="handleFileSelect(event)" />
-                        <div class="w-14 h-14 rounded-full bg-white group-hover:bg-smartblue text-smartblue group-hover:text-white transition duration-200 flex items-center justify-center border border-slate-200 group-hover:border-smartblue shadow-sm">
-                            <i class="fa-solid fa-cloud-arrow-up text-2xl"></i>
-                        </div>
-                        <div>
-                            <p class="text-sm font-semibold text-slate-700">
-                                Drag and drop your AP Excel file here, or <span class="text-smartblue group-hover:underline">browse file</span>
-                            </p>
-                            <p class="text-xs text-slate-400 mt-1">Columns A through H will be automatically mapped to CLI syntax.</p>
-                        </div>
-                    </div>
-
-                    <!-- Left-Aligned Italic Supported Formats Text Below Box -->
-                    <div class="mt-2 text-left">
-                        <p class="text-xs italic text-slate-400 font-normal">Supports .xlsx, .xls, .csv</p>
-                    </div>
+        <!-- Standalone Tool Description Section -->
+        <section class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 relative overflow-hidden shadow-sm">
+            <div class="max-w-4xl space-y-2">
+                <div class="inline-flex items-center gap-2 py-1 text-smartblue text-xs font-bold uppercase tracking-wider">
+                    Tools • Wireless
                 </div>
-
-                <!-- Load Sample Data (Right Aligned Below File Upload Box) -->
-                <div class="mt-4 pt-3 flex items-center justify-end">
-                    <button onclick="loadSampleData()" class="px-3 py-1.5 text-xs font-semibold bg-white hover:bg-slate-50 text-navy rounded-lg border border-slate-300 transition shadow-xs flex items-center space-x-2">
-                        <i class="fa-solid fa-vial text-smartblue"></i>
-                        <span>Load Sample Data</span>
-                    </button>
-                </div>
+                <h2 class="text-xl sm:text-3xl font-black text-navy tracking-tight leading-tight">
+                    Life is Too Short. <span class="text-smartblue">Let's Automate!</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                    Just list the access point, then drop the file of the list here. Generate script in browser, no files save in the server.
+                </p>
             </div>
+        </section>
 
-            <!-- Format Info & Mapping Summary -->
-            <div class="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col justify-between shadow-sm hover:shadow-md transition">
-                <div>
-                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-navy mb-4 flex items-center space-x-2">
+        <!-- Main Upload Section (Full Width matching Tool Description) -->
+        <section class="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col justify-between shadow-sm hover:shadow-md transition">
+            <div>
+                <!-- CLI Template Structure -->
+                <div class="mb-5 pb-4 border-b border-slate-100">
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-navy mb-3 flex items-center space-x-2">
                         <i class="fa-solid fa-code text-smartblue"></i>
                         <span>CLI Template Structure</span>
                     </h3>
@@ -186,21 +132,71 @@
                     </div>
                 </div>
 
-                <!-- Execution Stats -->
-                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
-                    <div>
-                        <p class="text-xs text-slate-400 font-medium">Total Rows Loaded</p>
-                        <p id="totalCountBadge" class="text-2xl font-black text-smartblue mt-0.5">0</p>
+                <div class="flex flex-col mb-4 space-y-1.5">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-navy flex items-center space-x-2">
+                            <i class="fa-solid fa-file-excel text-emerald-600"></i>
+                            <span>1. Upload Access Point List</span>
+                        </h3>
                     </div>
-                    <div>
-                        <p class="text-xs text-slate-400 font-medium">Status</p>
-                        <span id="statusBadge" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200 mt-1">
-                            Awaiting File
-                        </span>
+                    
+                    <!-- Column Rules -->
+                    <div class="text-xs text-slate-500 space-y-1 pt-1">
+                        <p class="font-medium text-slate-600">&bull; Row number 1 will be used as column header.</p>
+                        <p class="font-medium text-slate-600">&bull; Expected columns:</p>
+                        <p class="pl-3 leading-normal text-slate-500">
+                            A=AP Hostname || B=AP IP Management || C=AP IP MGMT Subnet Mask || D=AP MGMT Gateway || E=Primary WLC Hostname || F=Primary WLC IP || G=Secondary WLC Hostname || H=Secondary WLC IP
+                        </p>
                     </div>
                 </div>
+
+                <!-- Dropzone -->
+                <div id="dropzone" 
+                     onclick="document.getElementById('fileInput').click()" 
+                     ondragover="handleDragOver(event)" 
+                     onmouseleave="handleDragLeave(event)"
+                     ondrop="handleFileDrop(event)"
+                     class="border-2 border-dashed border-slate-300 hover:border-smartblue bg-slate-50/60 hover:bg-smartblue-light rounded-xl p-8 text-center transition duration-200 cursor-pointer group flex flex-col items-center justify-center space-y-3">
+                    <input type="file" id="fileInput" class="hidden" accept=".xlsx, .xls, .csv" onchange="handleFileSelect(event)" />
+                    <div class="w-14 h-14 rounded-full bg-white group-hover:bg-smartblue text-smartblue group-hover:text-white transition duration-200 flex items-center justify-center border border-slate-200 group-hover:border-smartblue shadow-sm">
+                        <i class="fa-solid fa-cloud-arrow-up text-2xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold text-slate-700">
+                            Drag and drop your AP Excel file here, or <span class="text-smartblue group-hover:underline">browse file</span>
+                        </p>
+                        <p class="text-xs text-slate-400 mt-1">Columns A through H will be automatically mapped to CLI syntax.</p>
+                    </div>
+                </div>
+
+                <!-- Left-Aligned Italic Supported Formats Text -->
+                <div class="mt-2 text-left">
+                    <p class="text-xs italic text-slate-400 font-normal">Supports .xlsx, .xls, .csv</p>
+                </div>
+
+                <!-- Load Sample Data (Left Aligned Below Supported Formats Text) -->
+                <div class="mt-3 flex items-center justify-start">
+                    <button onclick="loadSampleData()" class="px-3 py-1.5 text-xs font-semibold bg-white hover:bg-slate-50 text-navy rounded-lg border border-slate-300 transition shadow-xs flex items-center space-x-2">
+                        <i class="fa-solid fa-vial text-smartblue"></i>
+                        <span>Load Sample Data</span>
+                    </button>
+                </div>
             </div>
-        </div>
+
+            <!-- Execution Stats Section (Repositioned below Load Sample Data) -->
+            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                <div>
+                    <p class="text-xs text-slate-400 font-medium">Total Rows Loaded</p>
+                    <p id="totalCountBadge" class="text-2xl font-black text-smartblue mt-0.5">0</p>
+                </div>
+                <div class="text-right">
+                    <p class="text-xs text-slate-400 font-medium">Status</p>
+                    <span id="statusBadge" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200 mt-1">
+                        Awaiting File
+                    </span>
+                </div>
+            </div>
+        </section>
 
         <!-- Middle Section: Excel Data Preview Table -->
         <div id="previewSection" class="hidden bg-white border border-slate-200 rounded-2xl p-6 shadow-sm transition-all">
