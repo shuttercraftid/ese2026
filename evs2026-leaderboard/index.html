@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EVS2026 LEADERBOARD - Emerging Virtual Sport 2026</title>
+
+    <!-- METHOD 3: HTTP PREFETCHING & CONNECTION PRE-RESOLUTION -->
+    <link rel="dns-prefetch" href="https://script.google.com">
+    <link rel="dns-prefetch" href="https://script.googleusercontent.com">
+    <link rel="preconnect" href="https://script.google.com" crossorigin>
+    <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -677,12 +684,33 @@
             }
         }
         
-        // FETCH DATA FROM GOOGLE APPS SCRIPT WEB APP FOR ACTIVE SPORT
+        // FETCH DATA FROM GOOGLE APPS SCRIPT WEB APP FOR ACTIVE SPORT (STALE-WHILE-REVALIDATE METHOD 1)
         async function fetchLiveBackendData(userInitiated = false) {
             const config = SPORT_CONFIGS[activeSport];
+            const cacheKey = `evs_cache_${activeSport}`;
             const refreshBtnIcon = document.querySelector('header button[title="Refresh Sync Data"] i');
+            
             if (userInitiated && refreshBtnIcon) {
                 refreshBtnIcon.classList.add('fa-spin');
+            }
+
+            // 1. INSTANT LOCAL CACHE RENDER (STALE DATA SERVED WITH 0ms LATENCY)
+            const cachedRaw = localStorage.getItem(cacheKey);
+            let hasServedCache = false;
+
+            if (cachedRaw && !userInitiated) {
+                try {
+                    const cachedData = JSON.parse(cachedRaw);
+                    if (cachedData && cachedData.leaderboard && cachedData.activityLog) {
+                        if (cachedData.finisherLog) {
+                            finisherLogGlobal = cachedData.finisherLog;
+                        }
+                        renderDashboard(cachedData.leaderboard, cachedData.activityLog);
+                        hasServedCache = true;
+                    }
+                } catch (e) {
+                    console.warn("Failed to load local cache", e);
+                }
             }
 
             if (!config.webAppUrl || config.webAppUrl === 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE') {
@@ -693,6 +721,7 @@
                 return;
             }
 
+            // 2. BACKGROUND REVALIDATION (FETCH FRESH DATA FROM GOOGLE APPS SCRIPT)
             try {
                 const response = await fetch(config.webAppUrl);
                 const data = await response.json();
@@ -702,17 +731,26 @@
                 }
 
                 if (data.leaderboard && data.activityLog) {
+                    // Update LocalStorage cache for future zero-latency startup
+                    localStorage.setItem(cacheKey, JSON.stringify(data));
+                    
                     renderDashboard(data.leaderboard, data.activityLog);
-                    if (userInitiated) showToast(`Synced live ${config.name} data!`);
-                } else {
+                    if (userInitiated) {
+                        showToast(`Synced live ${config.name} data!`);
+                    } else if (hasServedCache) {
+                        showToast(`Updated with fresh live ${config.name} data!`);
+                    }
+                } else if (!hasServedCache) {
                     renderDashboard(config.sampleLeaderboard, config.sampleLogs);
                 }
             } catch (err) {
                 console.error("Error fetching live backend data:", err);
-                renderDashboard(config.sampleLeaderboard, config.sampleLogs);
-                if (userInitiated) showToast("Displaying fallback data.");
+                if (!hasServedCache) {
+                    renderDashboard(config.sampleLeaderboard, config.sampleLogs);
+                    if (userInitiated) showToast("Displaying fallback data.");
+                }
             } finally {
-                if (refreshIcon) {
+                if (refreshBtnIcon) {
                     setTimeout(() => refreshBtnIcon.classList.remove('fa-spin'), 500);
                 }
             }
