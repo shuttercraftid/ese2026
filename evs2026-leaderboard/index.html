@@ -553,7 +553,7 @@
             window.requestAnimationFrame(step);
         }
 
-        // HELPER FUNCTION: FORMAT DATE & TIME CLEANLY
+        // HELPER FUNCTION: FORMAT DATE & TIME CLEANLY TO DD/MM/YYYY
         function formatDateTime(timestampStr) {
             if (!timestampStr || timestampStr === '-' || timestampStr === 'N/A') return '-';
             try {
@@ -563,7 +563,10 @@
                 }
                 const d = new Date(cleanStr);
                 if (isNaN(d.getTime())) return timestampStr;
-                const datePart = d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+                const day = String(d.getDate()).padStart(2, '0');
+                const month = String(d.getMonth() + 1).padStart(2, '0');
+                const year = d.getFullYear();
+                const datePart = `${day}/${month}/${year}`;
                 const timePart = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
                 return `${datePart} • ${timePart}`;
             } catch (e) {
