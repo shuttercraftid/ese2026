@@ -132,22 +132,22 @@
             </div>
         </div>
 
-        <!-- SPORT SELECTION SUB-NAV TAB BAR -->
-        <div class="bg-navy/95 border-t border-blue-600/50 backdrop-blur-md">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-center sm:justify-start space-x-2 py-2">
+        <!-- SPORT SELECTION SUB-NAV TAB BAR (LIGHT BACKGROUND & MATCHING LEADERBOARD STREAM TAB STYLE) -->
+        <div class="bg-slate-50 border-b border-slate-200 shadow-xs">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-start space-x-6 py-2.5">
                 <!-- Walk Tab Button -->
-                <button id="sportTabWalk" onclick="switchSportCategory('walk')" class="px-4 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 text-white bg-smartblue shadow-sm">
-                    <i class="fa-solid fa-person-walking text-chartreuse text-sm"></i>
+                <button id="sportTabWalk" onclick="switchSportCategory('walk')" class="text-xs font-bold text-smartblue border-b-2 border-smartblue pb-1 transition-colors flex items-center gap-1.5">
+                    <i class="fa-solid fa-person-walking text-[11px]"></i>
                     <span>WALK</span>
                 </button>
                 <!-- Run Tab Button -->
-                <button id="sportTabRun" onclick="switchSportCategory('run')" class="px-4 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition-all flex items-center gap-2">
-                    <i class="fa-solid fa-person-running text-sm"></i>
+                <button id="sportTabRun" onclick="switchSportCategory('run')" class="text-xs font-semibold text-slate-500 hover:text-smartblue active:text-navy pb-1 transition-colors flex items-center gap-1.5">
+                    <i class="fa-solid fa-person-running text-[11px]"></i>
                     <span>RUN</span>
                 </button>
                 <!-- Ride Tab Button -->
-                <button id="sportTabRide" onclick="switchSportCategory('ride')" class="px-4 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition-all flex items-center gap-2">
-                    <i class="fa-solid fa-person-biking text-sm"></i>
+                <button id="sportTabRide" onclick="switchSportCategory('ride')" class="text-xs font-semibold text-slate-500 hover:text-smartblue active:text-navy pb-1 transition-colors flex items-center gap-1.5">
+                    <i class="fa-solid fa-person-biking text-[11px]"></i>
                     <span>RIDE</span>
                 </button>
             </div>
@@ -654,15 +654,16 @@
             activeSport = sportKey;
             const config = SPORT_CONFIGS[activeSport];
 
-            // Update Tab UI Styles
+            const activeBtnClass = "text-xs font-bold text-smartblue border-b-2 border-smartblue pb-1 transition-colors flex items-center gap-1.5";
+            const inactiveBtnClass = "text-xs font-semibold text-slate-500 hover:text-smartblue active:text-navy pb-1 transition-colors flex items-center gap-1.5";
+
+            // Update Dynamic Tab UI Button Classes to match Leaderboard Stream Tab Style
             ['walk', 'run', 'ride'].forEach(key => {
                 const btn = document.getElementById(`sportTab${key.charAt(0).toUpperCase() + key.slice(1)}`);
                 if (key === activeSport) {
-                    btn.className = "px-4 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 text-white bg-smartblue shadow-sm";
-                    btn.querySelector('i').classList.add('text-chartreuse');
+                    btn.className = activeBtnClass;
                 } else {
-                    btn.className = "px-4 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition-all flex items-center gap-2";
-                    btn.querySelector('i').classList.remove('text-chartreuse');
+                    btn.className = inactiveBtnClass;
                 }
             });
 
