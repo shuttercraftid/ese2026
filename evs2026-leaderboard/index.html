@@ -266,11 +266,11 @@
 
                 <!-- TAB 1: MAIN LEADERBOARD COMPACT TABLE -->
                 <div id="leaderboardTab" class="block overflow-x-auto">
-                    <table class="w-full text-left border-collapse">
+                    <table class="w-full min-w-[480px] table-fixed text-left border-collapse">
                         <thead>
                             <tr class="bg-slate-50 text-slate-500 text-[10px] font-semibold uppercase tracking-wider border-b border-slate-200">
-                                <th class="py-2 px-3 w-12 text-center">Rank</th>
-                                <th id="thAthleteHeader" class="py-2 px-3">Athlete</th>
+                                <th class="py-2 px-3 w-14 text-center">Rank</th>
+                                <th id="thAthleteHeader" class="py-2 px-3 w-[42%] sm:w-[40%]">Athlete</th>
                                 <th class="py-2 px-3">Distance Progress</th>
                             </tr>
                         </thead>
@@ -281,11 +281,11 @@
 
                 <!-- TAB 2: LEADERBOARD BY DISTANCE COMPACT TABLE -->
                 <div id="leaderboardDistTab" class="hidden overflow-x-auto">
-                    <table class="w-full text-left border-collapse">
+                    <table class="w-full min-w-[480px] table-fixed text-left border-collapse">
                         <thead>
                             <tr class="bg-slate-50 text-slate-500 text-[10px] font-semibold uppercase tracking-wider border-b border-slate-200">
-                                <th class="py-2 px-3 w-12 text-center">Rank</th>
-                                <th id="thAthleteHeaderDist" class="py-2 px-3">Athlete</th>
+                                <th class="py-2 px-3 w-14 text-center">Rank</th>
+                                <th id="thAthleteHeaderDist" class="py-2 px-3 w-[42%] sm:w-[40%]">Athlete</th>
                                 <th class="py-2 px-3">Total Distance</th>
                             </tr>
                         </thead>
@@ -296,11 +296,11 @@
 
                 <!-- TAB 3: LEADERBOARD BY FINISH TIME COMPACT TABLE -->
                 <div id="leaderboardTimeTab" class="hidden overflow-x-auto">
-                    <table class="w-full text-left border-collapse">
+                    <table class="w-full min-w-[480px] table-fixed text-left border-collapse">
                         <thead>
                             <tr class="bg-slate-50 text-slate-500 text-[10px] font-semibold uppercase tracking-wider border-b border-slate-200">
-                                <th class="py-2 px-3 w-12 text-center">Rank</th>
-                                <th id="thAthleteHeaderTime" class="py-2 px-3">Athlete</th>
+                                <th class="py-2 px-3 w-14 text-center">Rank</th>
+                                <th id="thAthleteHeaderTime" class="py-2 px-3 w-[42%] sm:w-[40%]">Athlete</th>
                                 <th class="py-2 px-3">Finish Time</th>
                             </tr>
                         </thead>
@@ -675,9 +675,9 @@
             document.getElementById('labelActiveAthletes').innerText = `Active ${config.pluralLabel}`;
             document.getElementById('activityStreamSubtext').innerText = `Live sync activity feed across active ${config.pluralLabel.toLowerCase()}`;
             
-            document.getElementById('thAthleteHeader').innerText = config.label;
-            document.getElementById('thAthleteHeaderDist').innerText = config.label;
-            document.getElementById('thAthleteHeaderTime').innerText = config.label;
+            document.getElementById('thAthleteHeader').innerText = 'Athlete';
+            document.getElementById('thAthleteHeaderDist').innerText = 'Athlete';
+            document.getElementById('thAthleteHeaderTime').innerText = 'Athlete';
             document.getElementById('thActivitySpeedPaceHeader').innerText = config.metricType === 'speed' ? 'Avg Speed' : 'Avg Pace';
 
             document.getElementById('searchInput').placeholder = `Search ${config.label.toLowerCase()}...`;
